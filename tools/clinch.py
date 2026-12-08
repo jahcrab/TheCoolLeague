@@ -45,7 +45,8 @@ def standings(archive, season=None, through=None):
         m = M[r[3]]
         rec[m] = rec.get(m, 0) + (1 if r[5] == 1 else 0)
         pf[m] = pf.get(m, 0.0) + r[6]
-    return season, through, rec, pf
+    maxsc = max((r[6] for r in TW), default=200.0)
+    return season, through, rec, pf, maxsc
 
 
 def maxflow(cap, s, t, n):
@@ -115,14 +116,23 @@ def can_all_reach(need, games, teams):
     return maxflow(cap, S, T, n) == total
 
 
-def analyse(rec, pf, left, games=None):
+def analyse(rec, pf, left, games=None, MAXSC=200.0):
     teams = sorted(rec, key=lambda m: (-rec[m], -pf[m]))
     out = {}
     for t in teams:
         floor = rec[t]                      # t loses every remaining game
         ceil = rec[t] + left
         # --- clinched? can SPOTS rivals all finish at or above t's floor? ---
-        rivals = [o for o in teams if o != t and rec[o] + left >= floor]
+        # A rival who can only TIE t on record must also be able to pass t on
+        # points for, and a week's scoring is bounded: no team in seven seasons
+        # has scored more than MAXSC. Without that bound the tiebreak is treated
+        # as losable against any deficit, which reports a clinch late.
+        def can_pass(o):
+            if rec[o] + left > floor:
+                return True                      # can finish strictly above
+            return pf[o] + left * MAXSC > pf[t]  # ties, so needs the PF
+        rivals = [o for o in teams if o != t and rec[o] + left >= floor
+                  and can_pass(o)]
         if len(rivals) < SPOTS:
             clinched = True
         elif games is None:
@@ -160,7 +170,7 @@ def main():
     ap.add_argument('--through', type=int)
     ap.add_argument('--season', type=int, help='defaults to the latest season in the archive')
     a = ap.parse_args()
-    season, through, rec, pf = standings(a.archive, season=a.season, through=a.through)
+    season, through, rec, pf, MAXSC = standings(a.archive, season=a.season, through=a.through)
     left = LAST_REGULAR_WEEK - through
     games = None
     if a.sched:
@@ -169,7 +179,7 @@ def main():
           % (season, through, left, '' if left == 1 else 's', SPOTS, len(rec)))
     print('mode: %s\n' % ('exact (schedule supplied)' if games else
                           'conservative (no schedule -- a clinch may show a week late)'))
-    teams, out = analyse(rec, pf, left, games)
+    teams, out = analyse(rec, pf, left, games, MAXSC)
     clinched, eliminated = [], []
     for i, t in enumerate(teams, 1):
         o = out[t]
