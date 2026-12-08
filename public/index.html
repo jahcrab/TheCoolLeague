@@ -560,7 +560,11 @@ function setCvd(on){
 }
 
 let D=null, G=[], BYK=new Map(), CHAMP={}, RUNUP={}, CAREER=new Map(), H2H=new Map(), SEASONS=[];
-const BR_REG=0, BR_PO=1, BR_CON=2, PO_FINAL={};
+const BR_REG=0, BR_PO=1, BR_CON=2, PO_FINAL={}, REG_LAST={};
+/* A season's regular season is finished once its playoffs exist, or — for
+   the season in progress — once the last regular week is in the archive.
+   2020 ran thirteen weeks, so the week count alone would drop it. */
+const regDone=y=>!!PO_FINAL[y]||(REG_LAST[y]||0)>=MVP_SEASON_WK;
 const SEASON_SETTLED={2026:{Bill:'in', Owen:'in', Graham:'in', Alex:'in',
   Jon:'out', 'James D':'out', Brendan:'out', Max:'out', Bobby:'out'}};
 /* The bracket is three rounds, so name them by distance from the final week. */
@@ -602,6 +606,10 @@ function prep(d){
   SEASONS=[...new Set(d.tw.map(t=>t[0]))].sort();
   // champions
   const fin=PO_FINAL; d.tw.forEach(t=>{if(t[2]===BR_PO)fin[t[0]]=Math.max(fin[t[0]]||0,t[1])});
+  /* The last regular-season week each year holds. All-Pro, the Pro Bowl and
+     the All-Rookie team are regular-season awards, so they are settled when
+     the regular season is, not when the playoffs are. */
+  d.tw.forEach(t=>{if(t[2]===BR_REG)REG_LAST[t[0]]=Math.max(REG_LAST[t[0]]||0,t[1])});
   for(const y in fin) d.tw.forEach(t=>{ if(t[0]==y&&t[2]===BR_PO&&t[1]===fin[y]) (t[5]===1?CHAMP:RUNUP)[y]=M[t[3]]; });
   // careers (regular season) + playoff record
   // a shared team has no career of its own; its results go to the people who ran it
@@ -2541,7 +2549,7 @@ function allPro(){
   });
   const teams={}, byPlayer=new Map();
   // a season gets its teams once it has a champion, so nothing is handed out mid-year
-  const done=SEASONS.filter(y=>CHAMP[y]);
+  const done=SEASONS.filter(regDone);
   done.forEach(y=>{
     const pool=Object.values(by[y]||{}).sort((a,b)=>b.pts-a.pts);
     const used=new Set(), sides=[];
@@ -2573,7 +2581,7 @@ const PB_ORDER={QB:0,RB:1,WR:2,TE:3,K:4};
 /* Everyone in his first NFL season who started a game here, by season. The
    classes come off the league's own draft records, plus James Robinson, who
    went undrafted in 2020 and led his class anyway. */
-const ROOKIES={2020:["AJ Dillon","Anthony McFarland Jr.","Antonio Gibson","Brandon Aiyuk","Cam Akers","CeeDee Lamb","Chase Claypool","Clyde Edwards-Helaire","D'Andre Swift","DeeJay Dallas","Henry Ruggs III","J.K. Dobbins","Jalen Reagor","James Robinson","Jerry Jeudy","Joe Burrow","Jonathan Taylor","Joshua Kelley","Justin Jefferson","La'Mical Perine","Laviska Shenault Jr.","Sam Sloman","Tee Higgins","Tua Tagovailoa","Tyler Bass"],2021:["Amon-Ra St. Brown","Brevin Jordan","Chuba Hubbard","DeVonta Smith","Elijah Mitchell","Elijah Moore","Evan McPherson","Ja'Marr Chase","Javonte Williams","Jaylen Waddle","Jermar Jefferson","Kadarius Toney","Kenneth Gainwell","Khalil Herbert","Kyle Pitts","Michael Carter","Najee Harris","Pat Freiermuth","Rhamondre Stevenson","Rondale Moore","Trey Lance"],2022:["Alec Pierce","Breece Hall","Brian Robinson Jr.","Cade Otton","Cade York","Chigoziem Okonkwo","Chris Olave","Christian Watson","Dameon Pierce","Daniel Bellinger","Drake London","Garrett Wilson","George Pickens","Greg Dulcich","Isaiah Likely","Isiah Pacheco","Jake Ferguson","James Cook","Kenneth Walker III","Kyren Williams","Rachaad White","Romeo Doubs","Treylon Burks","Tyler Allgeier"],2023:["Anders Carlson","Anthony Richardson","Bijan Robinson","Bryce Young","C.J. Stroud","Dalton Kincaid","De'Von Achane","DeMario Douglas","Jahmyr Gibbs","Jake Moody","Jaxon Smith-Njigba","Jayden Reed","Jonathan Mingo","Jordan Addison","Josh Downs","Kendre Miller","Luke Musgrave","Puka Nacua","Quentin Johnston","Rashee Rice","Sam LaPorta","Tank Dell","Tyjae Spears","Will Levis","Zay Flowers"],2024:["Audric Estime","Bo Nix","Braelon Allen","Brian Thomas Jr.","Brock Bowers","Bucky Irving","Caleb Williams","Devaughn Vele","Drake Maye","Isaac Guerendo","Isaiah Davis","Ja'Tavion Sanders","Jayden Daniels","Jaylen Wright","Jonathon Brooks","Joshua Karty","Kimani Vidal","Ladd McConkey","Malik Nabers","Marvin Harrison Jr.","Ricky Pearsall","Rome Odunze","Trey Benson","Tyrone Tracy Jr.","Will Reichard","Xavier Worthy"],2025:["Andy Borregales","Ashton Jeanty","Bhayshul Tuten","Brashard Smith","Cam Skattebo","Cam Ward","Chimere Dike","Colston Loveland","Devin Neal","Elic Ayomanor","Emeka Egbuka","Harold Fannin Jr.","Jacory Croskey-Merritt","Jaxson Dart","Jayden Higgins","Kyle Monangai","Mason Taylor","Matthew Golden","Omarion Hampton","Oronde Gadsden","Quinshon Judkins","RJ Harvey","Shedeur Sanders","Tetairoa McMillan","Tez Johnson","Travis Hunter","TreVeyon Henderson","Tyler Loop","Tyler Shough","Tyler Warren","Woody Marks"],2026:["Carnell Tate","Denzel Boston","Jadarian Price","Jeremiyah Love","Kenyon Sadiq"]};
+const ROOKIES={2020:["AJ Dillon","Anthony McFarland Jr.","Antonio Gibson","Brandon Aiyuk","Cam Akers","CeeDee Lamb","Chase Claypool","Clyde Edwards-Helaire","D'Andre Swift","DeeJay Dallas","Henry Ruggs III","J.K. Dobbins","Jalen Reagor","James Robinson","Jerry Jeudy","Joe Burrow","Jonathan Taylor","Joshua Kelley","Justin Jefferson","La'Mical Perine","Laviska Shenault Jr.","Sam Sloman","Tee Higgins","Tua Tagovailoa","Tyler Bass"],2021:["Amon-Ra St. Brown","Brevin Jordan","Chuba Hubbard","DeVonta Smith","Elijah Mitchell","Elijah Moore","Evan McPherson","Ja'Marr Chase","Javonte Williams","Jaylen Waddle","Jermar Jefferson","Kadarius Toney","Kenneth Gainwell","Khalil Herbert","Kyle Pitts","Michael Carter","Najee Harris","Pat Freiermuth","Rhamondre Stevenson","Rondale Moore","Trey Lance"],2022:["Alec Pierce","Breece Hall","Brian Robinson Jr.","Cade Otton","Cade York","Chigoziem Okonkwo","Chris Olave","Christian Watson","Dameon Pierce","Daniel Bellinger","Drake London","Garrett Wilson","George Pickens","Greg Dulcich","Isaiah Likely","Isiah Pacheco","Jake Ferguson","James Cook","Kenneth Walker III","Kyren Williams","Rachaad White","Romeo Doubs","Treylon Burks","Tyler Allgeier"],2023:["Anders Carlson","Anthony Richardson","Bijan Robinson","Bryce Young","C.J. Stroud","Dalton Kincaid","De'Von Achane","DeMario Douglas","Jahmyr Gibbs","Jake Moody","Jaxon Smith-Njigba","Jayden Reed","Jonathan Mingo","Jordan Addison","Josh Downs","Kendre Miller","Luke Musgrave","Puka Nacua","Quentin Johnston","Rashee Rice","Sam LaPorta","Tank Dell","Tyjae Spears","Will Levis","Zay Flowers"],2024:["Audric Estime","Bo Nix","Braelon Allen","Brian Thomas Jr.","Brock Bowers","Bucky Irving","Caleb Williams","Devaughn Vele","Drake Maye","Isaac Guerendo","Isaiah Davis","Ja'Tavion Sanders","Jayden Daniels","Jaylen Wright","Jonathon Brooks","Joshua Karty","Kimani Vidal","Ladd McConkey","Malik Nabers","Marvin Harrison Jr.","Ricky Pearsall","Rome Odunze","Trey Benson","Tyrone Tracy Jr.","Will Reichard","Xavier Worthy"],2025:["Andy Borregales","Ashton Jeanty","Bhayshul Tuten","Brashard Smith","Cam Skattebo","Cam Ward","Chimere Dike","Colston Loveland","Devin Neal","Elic Ayomanor","Emeka Egbuka","Harold Fannin Jr.","Jacory Croskey-Merritt","Jaxson Dart","Jayden Higgins","Kyle Monangai","Mason Taylor","Matthew Golden","Omarion Hampton","Oronde Gadsden","Quinshon Judkins","RJ Harvey","Shedeur Sanders","Tetairoa McMillan","Tez Johnson","Travis Hunter","TreVeyon Henderson","Tyler Loop","Tyler Shough","Tyler Warren","Woody Marks"],2026:["Antonio Williams","Caleb Douglas","Carnell Tate","Chris Bell","De'Zhaun Stribling","Denzel Boston","Dominic Zvada","Drew Stevens","Eli Raridon","Emmett Johnson","Fernando Mendoza","Germie Bernard","Ja'Kobi Lane","Jadarian Price","Jeremiyah Love","Jonah Coleman","Jordyn Tyson","Josh Cameron","KC Concepcion","Kaelon Black","Kenyon Sadiq","Makai Lemon","Malachi Fields","Mike Washington Jr.","Omar Cooper Jr.","Reggie Virgil","Sam Roush","Ted Hurst III","Trey Smack","Zachariah Branch"]};
 const AROOK_N=8;
 let AROOK=null;
 function allRookie(){
@@ -2593,7 +2601,7 @@ function allRookie(){
     });
   });
   const teams={};
-  SEASONS.filter(y=>CHAMP[y]).forEach(y=>{
+  SEASONS.filter(regDone).forEach(y=>{
     // No position slots. A slotted team kept honoring whoever happened to be the
     // only rookie at a spot \u2014 a 14-point quarterback, a kicker \u2014 while leaving
     // Justin Jefferson off the 2020 team. The eight best are the eight best.
@@ -2641,7 +2649,7 @@ function proBowl(){
     });
   });
   const teams={}, byPlayer=new Map();
-  const done=SEASONS.filter(y=>CHAMP[y]);
+  const done=SEASONS.filter(regDone);
   done.forEach(y=>{
     const all=Object.values(by[y]||{});
     const sides={};
