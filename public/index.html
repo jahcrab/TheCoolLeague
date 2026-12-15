@@ -439,12 +439,23 @@ figcaption{font-size:13px;color:var(--muted);line-height:1.4;margin-top:7px;padd
 }
 
 /* newsletters */
-.news-grid{display:grid;gap:22px}
-.issue{background:var(--panel);border:1px solid var(--line)}
+/* The archive is a rack of back issues, not a stack of full-size pages:
+   three across on a laptop, two on a tablet, one on a phone. Every one-pager
+   is 1400x1812, so the covers line up without cropping. */
+.news-grid{display:grid;gap:22px;grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.news-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.news-grid{grid-template-columns:1fr}}
+.issue{background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;
+  transition:border-color .15s ease,transform .15s ease,box-shadow .15s ease}
+.issue.live{cursor:pointer}
+.issue.live:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.09)}
 .issue img{display:block;width:100%;height:auto;max-width:100%;border-bottom:1px solid var(--line)}
-.issue .cap{padding:11px 14px}
-.issue .cap .wk{font-family:var(--f-disp);font-size:12px;letter-spacing:.17em;text-transform:uppercase;color:var(--accent)}
-.issue .cap .hl{font-family:var(--f-disp);font-size:19px;margin-top:3px;line-height:1.15}
+.issue .cap{padding:10px 13px 12px;display:flex;flex-direction:column;flex:1}
+.issue .cap .wk{font-family:var(--f-disp);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.issue .cap .hl{font-family:var(--f-disp);font-size:15px;margin-top:3px;line-height:1.22;flex:1}
+.issue .cap .ylink{margin-top:7px;align-self:flex-start;font-size:12.5px}
+/* this link navigates, it does not expand, so it gets no disclosure caret */
+.issue .cap .ylink:after{content:none}
 .ap{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:4px}
 .ap.two{grid-template-columns:repeat(2,1fr)}
 .ap.one{grid-template-columns:repeat(auto-fit,minmax(0,360px))}
@@ -950,7 +961,7 @@ const ISSUE={
    {a:'Alex',b:'James V',pa:120.8,pb:115.2,fav:'Alex',pct:56,po:'Quarter-final',
     note:'The other quarter-final, and a rematch of the <strong>2022 Garrison final</strong>. Alex won that one <strong>124.60\u201347.50</strong> \u2014 James V had scored <strong>184.38</strong> in the semi the week before, the fourth-highest score in league history, and then produced <strong>the lowest total anyone has managed in a final</strong>. Winner plays <strong>Graham</strong>.<br><br>They are <strong>4\u20134</strong> all time and split this year: Alex 89.82\u201384.18 in Week 7, James V <strong>107.08\u2013102.80</strong> in Week 13, the second of those keeping his season alive. Nothing separates them on record either \u2014 both <strong>8\u20136</strong>, Alex fourth on 1691.76, James V fifth on 1612.86.<br><br>Alex has the second-most points in the league and the worse form of the two: <strong>four defeats in five</strong>, finishing with <strong>76.04</strong>, his lowest of the season. James V has won two straight and needed 35.14 from Josh Allen to get here. Last year he went <strong>2\u201312</strong>.'},
    {a:'Michael',b:'Jon',pa:115.3,pb:92.8,fav:'Michael',pct:81,
-    note:'Losers bracket, and the two ends of the scoring table. <strong>Michael\u2019s 1614.06</strong> beat three of the six teams that made the real bracket; <strong>Jon\u2019s 1299.34</strong> is the fewest points anyone scored this season. Michael won their Week 8 meeting and leads <strong>5\u20133</strong>. He also won his last three games and missed anyway \u2014 one of only five teams in seven seasons to do that, and this year produced two of them.'},
+    note:'Losers bracket, and the two ends of the scoring table. <strong>Michael\u2019s 1614.06</strong> beat three of the six teams that made the real bracket; <strong>Jon\u2019s 1299.34</strong> is the fewest points anyone scored this season. Michael leads the series <strong>5\u20133</strong> and has not won it since 2023: <strong>Jon has taken the last three</strong>, this year by <strong>132.48\u2013111.96</strong> in Week 8 \u2014 the lowest scorer in the league beating the fourth-highest. He also won his last three games and missed anyway \u2014 one of only five teams in seven seasons to do that, and this year produced two of them.'},
    {a:'Nick',b:'Max',pa:108.8,pb:108.2,fav:'Nick',pct:51,
     note:'Losers bracket, and a coin toss \u2014 <strong>108.80 to 108.20</strong>. Max arrives having just ended Ayush\u2019s season by <strong>0.16</strong>, the third-closest game in 709. Nick arrives from the other extreme: he started Dak Prescott for <strong>0.00</strong> with Patrick Mahomes behind him and left <strong>29.32</strong> on the bench, more than anyone else in Week 14.'},
    {a:'Brendan',b:'Bobby',pa:111.3,pb:100.0,fav:'Brendan',pct:63,
@@ -4064,10 +4075,11 @@ VIEWS.newsletters=()=>{
     cap.appendChild(E('div','hl',n.hl));
     /* only the weeks whose article survives; the early issues were the page alone */
     if(ISSUES[n.w]){
-      const a=E('button','ylink','Read the full article →');
-      a.style.marginTop='6px';
-      a.onclick=()=>go('issue',{iw:n.w});
-      im.style.cursor='pointer'; im.onclick=a.onclick;
+      const a=E('button','ylink','Read the issue →');
+      a.onclick=ev=>{ev.stopPropagation(); go('issue',{iw:n.w});};
+      /* the whole cover is the target, not just the link under it */
+      d.classList.add('live');
+      d.onclick=()=>go('issue',{iw:n.w});
       cap.appendChild(a);
     }
     d.appendChild(im); d.appendChild(cap); g.appendChild(d);
