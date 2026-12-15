@@ -9,19 +9,19 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:site_name" content="The Cool League">
-<meta property="og:title" content="Love Was On The Bench">
-<meta property="og:description" content="Owen left 35.92 behind and lost the East with it. Graham and Alex both clinched, Bill is 12–1, three more teams are out, and the board has now gone three full weeks untouched.">
+<meta property="og:title" content="No Passion!">
+<meta property="og:description" content="Bill takes the MVP, Manager of the Year and every record worth having, and loses the last game of the season with both his running backs on nothing. The East takes five of six. Ayush plays a perfect lineup and goes out by 0.16.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://thecoolleague.us/">
-<meta property="og:image" content="https://thecoolleague.us/og.png?v=2026w13">
+<meta property="og:image" content="https://thecoolleague.us/og.png?v=2026w14">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Scorigami Report, Week 13 of 2026: Love Was On The Bench">
+<meta property="og:image:alt" content="The Scorigami Report, Week 14 of 2026: No Passion!">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Love Was On The Bench">
-<meta name="twitter:description" content="Owen left 35.92 behind and lost the East with it. Graham and Alex both clinched, Bill is 12–1, three more teams are out, and the board has now gone three full weeks untouched.">
-<meta name="twitter:image" content="https://thecoolleague.us/og.png?v=2026w13">
+<meta name="twitter:title" content="No Passion!">
+<meta name="twitter:description" content="Bill takes the MVP, Manager of the Year and every record worth having, and loses the last game of the season with both his running backs on nothing. The East takes five of six. Ayush plays a perfect lineup and goes out by 0.16.">
+<meta name="twitter:image" content="https://thecoolleague.us/og.png?v=2026w14">
 <style>
 :root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 body{margin:0;font:14px system-ui,sans-serif}
@@ -472,6 +472,12 @@ figcaption{font-size:13px;color:var(--muted);line-height:1.4;margin-top:7px;padd
 .gw .odds{display:flex;align-items:center;gap:9px;margin:9px 0 0}
 .gw .bar{flex:1;height:6px;background:var(--line2);position:relative;overflow:hidden}
 .gw .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--accent)}
+/* The quarter-finals are the only games on this slate that decide anything;
+   they carry the gold the rest of the site reserves for the Garrison. */
+.gw .card.po{border-color:var(--gold)}
+.gw .card.po .bar i{background:var(--gold)}
+.gw .potag{font-family:var(--f-disp);font-size:10.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--gold);margin:0 0 7px}
 .gw .pc{font-family:var(--f-mono,ui-monospace,monospace);font-size:12px;color:var(--muted);white-space:nowrap}
 .dtrade{font-size:13px;color:var(--muted);border-left:2px solid var(--accent);
   padding:2px 0 2px 10px;margin:-2px 0 14px}
@@ -565,8 +571,10 @@ const BR_REG=0, BR_PO=1, BR_CON=2, PO_FINAL={}, REG_LAST={};
    the season in progress — once the last regular week is in the archive.
    2020 ran thirteen weeks, so the week count alone would drop it. */
 const regDone=y=>!!PO_FINAL[y]||(REG_LAST[y]||0)>=MVP_SEASON_WK;
-const SEASON_SETTLED={2026:{Bill:'in', Owen:'in', Graham:'in', Alex:'in',
-  Jon:'out', 'James D':'out', Brendan:'out', Max:'out', Bobby:'out'}};
+const SEASON_SETTLED={2026:{
+  Bill:'in', Graham:'in', Owen:'in', Alex:'in', 'James V':'in', Guzman:'in',
+  Michael:'out', Ayush:'out', Brendan:'out', Nick:'out', Max:'out',
+  Bobby:'out', 'James D':'out', Jon:'out'}};
 /* The bracket is three rounds, so name them by distance from the final week. */
 function roundName(y,w,br){
   if(br===BR_CON) return 'Consolation';
@@ -588,7 +596,8 @@ const NEWS=[
  {w:10,hl:'Five new squares · Bill wins by 0.36 · Two 9–1 teams for the first time'},
  {w:11,hl:'Seven new squares · Bill at 10–1 · Nick wins with eight men'},
  {w:12,hl:'Seven new squares · Bill at 11–1 · Four men go for forty'},
- {w:13,hl:'A third clean sweep · Bill at 12–1 · Graham takes the East'}
+ {w:13,hl:'A third clean sweep · Bill at 12–1 · Graham takes the East'},
+ {w:14,hl:'Gibbs takes the MVP · Bill at 12–2 · Ayush goes out by 0.16'}
 ];
 
 /* ---------- data prep ---------- */
@@ -866,6 +875,103 @@ let CUR='overview', STATE={};
    to explain himself, he declines to comment. Quote him exactly as he
    typed it, spelling and all, and let the framing do the work. */
 const ISSUE={
+  yr:2026, wk:14, head:'No Passion!',
+  deck:'Bill takes the MVP, Manager of the Year and every record worth having, and loses the last game of the season with both his running backs on nothing. The East takes five of six. Ayush plays a perfect lineup and goes out by 0.16.',
+  photo:{src:'news/w14-hero.webp', h:1120, focus:'50% 34%',
+    alt:'Jahmyr Gibbs in a gold blazer at a Cool League press conference',
+    cap:'Jahmyr Gibbs is the 2026 MVP on 114.10. He was ruled out on Sunday morning and scored 0.00 in the last week of the season.'},
+  lead:[
+   'The gold jackets go to Bill’s man and Bill. <strong>Jahmyr Gibbs is the MVP</strong> on <strong>114.10</strong>, <strong>15.58</strong> clear of Jaxon Smith-Njigba, and <strong>Bill is Manager of the Year</strong>, which is not a difficult case to make.',
+   'He finished <strong>12–2</strong>. Nobody had won more than eleven. His <strong>1798.54</strong> is the most any team has scored in a regular season, past Michael’s 1784.80 from 2020 — though Michael still has the better week, 137.29 to 128.47, because 2020 ran thirteen games and this ran fourteen. Six years ago the same man went <strong>1–12</strong>. That is still the fewest wins anybody has managed in a season, and he now owns the most as well — both ends of the record book, one manager.',
+   'And then he lost. <strong>Gibbs and D’Andre Swift were both ruled out on Sunday morning</strong>, which left Bill’s two running back slots on <strong>0.00</strong> — the MVP of the league declared inactive on the afternoon he was named the MVP of the league. The replacement was sitting right there: <strong>Braelon Allen</strong>, a running back, on the bench. Bill left him on the bench. Brendan beat him <strong>160.08–122.64</strong>, and there is no 13–1. Brendan, who is not in the playoffs, offered the explanation: <strong>“if bill rlly wanted to get to 13.”</strong> This desk suggested he did not want it enough. <strong>“No passion!”</strong> In fairness to the accused: Allen scored <strong>8.30</strong> and the margin was <strong>37.44</strong>. The substitution he could not be bothered to make would not have saved him.',
+   'The rest of the honours: <strong>Carnell Tate is Rookie of the Year</strong> on 148.10. The <strong>All-Pro first team</strong> is Joe Burrow, Gibbs and Chuba Hubbard, Smith-Njigba and CeeDee Lamb, Trey McBride, Cam Little, with Christian McCaffrey at flex. Twenty-four a side in the Pro Bowl, eight on the All-Rookie team, and all of it is in the Awards tab.',
+   'The bracket is <strong>Bill and Graham on byes</strong>, <strong>Owen against Guzman</strong> and <strong>Alex against James V</strong> on Sunday. Five of the six seats went to the East, which has now happened two years running.'],
+
+  trade:{title:'The Best Team Not Playing', img:'news/w14-roy.webp', h:1120,
+    alt:'Carnell Tate in a gold blazer at a Cool League press conference',
+    cap:'Carnell Tate is Rookie of the Year on 148.10. His manager is not in the playoffs.',
+    body:[
+     'Brendan ended the season <strong>6–8</strong> and eliminated, and spent the last three weeks scoring 109.60, <strong>142.08</strong> and <strong>160.08</strong>. The last of those is the highest score anyone posted in Week 14 and it cost the best team in the league a record. He put it plainly on Sunday night: <strong>“bro why am i the best team in the league when out of it.”</strong>',
+     'He also owns the Rookie of the Year. <strong>Carnell Tate started ten times for 148.10</strong>, <strong>31.60</strong> clear of the next rookie, and finished with <strong>23.20</strong> against Bill. Tate heads an All-Rookie team of eight on which Brendan has two, Denzel Boston being the other.',
+     'The man who actually beat Bill was a tight end nobody had heard of on Saturday. <strong>Tommy Tremble scored 25.70</strong>, which Brendan announced to the room as <strong>“TOMMY TREMBLE 😈”</strong> and defended on sound principle when Michael asked what he was doing: <strong>“waller was ruled out”</strong>, then <strong>“tremble no te competition is an elite must start te1 play.”</strong>',
+     'Bryce Young added 28.18 and Tate 23.20, and Brendan still left <strong>Pat Bryant’s 17.90</strong> on the bench. He has scored 140 or more three times this season and two of them are the last two weeks, both after his season stopped mattering.']},
+
+  night:{title:'The Bracket', img:'news/w14-bracket.webp', h:933,
+    alt:'The Cool League playoff bracket: Tricky Customers and Olave Garden on byes',
+    cap:'Four of six seats to the top of the East. Bill and Graham get the week off.',
+    body:[
+     '<strong>Bill</strong> takes the first seed and a bye at 12–2. <strong>Graham</strong> takes the second and the other bye, having won the East on points for over Owen — both finished <strong>10–4</strong>, and Graham is <strong>98.50</strong> clear. He marked it with a Rocky gif and three words: <strong>“Two seed with Twin Towers.”</strong>',
+     'Underneath them the seeding went to points, because four of the six are separated by nothing else. <strong>Owen is third</strong> on 1583.34, <strong>Alex fourth</strong> on 1691.76 — the second-highest total in the league, from a team that finished 8–6 — then <strong>James V</strong> on 1612.86 and <strong>Guzman</strong> on 1603.36.',
+     'So Sunday is <strong>Owen against Guzman</strong> and <strong>Alex against James V</strong>. Owen has beaten Guzman in <strong>seven of their nine</strong> meetings. Alex and James V are <strong>4–4</strong> all-time and split this season one apiece, James V taking the Week 13 game that kept him alive.',
+     '<strong>Five of the six are East teams.</strong> That has now happened in consecutive seasons — the same five-one split as 2025 — and the West’s only representative is the team that won more games than anyone has.']},
+
+  ladder:{title:'The Last Two In', img:'news/w14-clinch.webp', h:1199,
+    alt:'Two players and a mascot running through a park beneath the word CLINCHED',
+    cap:'James V and Guzman won when a win was the whole requirement.',
+    body:[
+     'Both of the last two places went to teams who had to win on Sunday and did. This page priced both at <strong>win and you are in</strong> seven days ago, and neither made it complicated.',
+     '<strong>James V</strong> beat Bobby <strong>144.94–122.50</strong>, and it is his <strong>second playoff appearance in seven seasons</strong> — fewer than anyone else in the league, his only other coming in 2022. Last year he went <strong>2–12</strong>, which is tied for the second-fewest wins any team has ever had. <strong>Josh Allen went 35.14</strong>, the best quarterback score he has had all year, in a season where his team is called Peak Performance. He knew where to send it: <strong>“Thank you Josh Allen.”</strong> He also started 4–1, lost three in a row, and won the last two.',
+     '<strong>Guzman</strong> beat Jon <strong>116.98–95.38</strong> for his fourth bracket in seven. His last nine weeks read <strong>W L W L W L W L W</strong>, alternating without a single exception — the <strong>second-longest alternating run in league history</strong>, behind Max’s ten straight in 2025 — and the alternation happened to land on a win in the one week it was required to.',
+     '<strong>Jaxon Smith-Njigba scored 42.10</strong>, the biggest number of the week, which puts him second on the ladder on 98.52. The man his team is named after was less help: <strong>Josh Downs scored 3.70</strong>, a fact Guzman noticed himself — <strong>“Kyle pitts has more points than Josh downs and Devonta smith put together.”</strong> He is right. Pitts had 6.80.']},
+
+  mvp:{title:'By Nothing At All', img:'news/w14-missed.webp', h:1120,
+    alt:'Two players sitting slumped on a park bench after the game',
+    cap:'Ayush played the perfect lineup and lost by 0.16. Michael outscored half the bracket and finished eighth.',
+    body:[
+     'Two teams did not make it, and neither of them did anything wrong.',
+     '<strong>Ayush lost to Max 117.36–117.20.</strong> It is the <strong>third-closest game in the history of the league</strong>, behind 0.02 in 2024 and 0.04 in 2021, and it produced a <strong>117–117</strong> square — the eleventh time in 709 games that both teams have rounded to the same number. He had Anthony Richardson on 26.50, Jonathan Taylor on 23.50 and Cade Otton on 21.50.',
+     'And he could not have done anything about it. <strong>Ayush’s optimal lineup was the lineup he played</strong> — he left <strong>0.00</strong> on his bench, the only manager in the league to get the week exactly right, and lost it by sixteen hundredths. He had posted, before the result landed: <strong>“If I make the playoffs this would be the most fraudulent team to ever make it.”</strong> He did not make the playoffs.</p><p>And here is the part that will not console him either. <strong>Winning would not have got him in.</strong> At 8–6 he would have finished on 1486.30 points, seventh, <strong>117.06 behind Guzman</strong> — fourth in a queue of four 8–6 teams for three places. The sixteen hundredths decided nothing. His season was settled in the points column weeks ago.</p><p>It would have made him a different kind of first, though. <strong>Fourteen teams have finished 8–6 in this league and all fourteen made the playoffs.</strong> Seven seasons, no exceptions. 7–7 has got in four times out of twenty. Eight wins is the line, and Ayush and Michael finished the wrong side of the only number that has ever mattered.',
+     '<strong>Michael finished 7–7 with 1614.06 points</strong>, which is more than Owen scored, more than James V scored and more than Guzman scored — three of the six teams that got in. He beat Nick 139.24–79.80 on Sunday with Chuba Hubbard on 39.50 and it moved nothing. He is the fourth-highest scorer in the league and he finishes eighth.',
+     'One correction to the record of Ayush’s weekend, and it is a good one. <strong>He graduated from the University of Florida</strong> this past weekend. Congratulations from the desk. He left 0.00 on his bench, finished 0.16 short of the bracket, and still came away from the weekend with a degree — which is more than anyone else in this league managed.']},
+
+  watch:{title:'Week 15 · The One To Watch', head:'Owen at Guzman', body:[
+   'The closest game on the board and the one with a bye behind it.',
+   'This page makes it <strong>Guzman, 52%</strong> — 114.5 against 113.1, which is as near to nothing as the projections get. Owen leads the fixture <strong>7–2</strong>.',
+   'The winner goes to <strong>Bill</strong>, who has the first seed, the record and a week of rest. The loser is finished.',
+   'Owen arrives having scored 131.88 and started Jordan Love, which he spent the previous fortnight not doing. Guzman arrives on the back of 42.10 from Smith-Njigba and a run of results that has alternated for two months.']},
+
+  fall:{title:'The Page Is On The Record', body:[
+   'Eighth and last week of predictions: <strong>5–2</strong>. The regular season closes at <strong>37–19</strong>, which is <strong>66%</strong>.',
+   'It had Owen, Michael, Graham, Guzman and James V. It missed Bill, beaten by a team with nothing to play for, and it missed Ayush by <strong>0.16</strong>.',
+   'Six of the seven finals were new squares, which ends the clean-sweep run at three weeks and twenty-one games. The board finishes the regular season on <strong>632</strong>.']},
+
+  recaps:[
+   {w:'Brendan', note:'<strong>160.08–122.64.</strong> The best score of the week, by an eliminated team, against the best team in the league. Tremble 25.70, Bryce Young 28.18, Tate 23.20. Gibbs and Swift were both ruled out that morning and Bill’s two running back slots scored nothing between them.'},
+   {w:'James V', note:'<strong>144.94–122.50.</strong> Josh Allen 35.14 and James Cook 26.70 put James V in the playoffs for the second time in seven years. Bobby had three men over twenty and lost by twenty-two.'},
+   {w:'Michael', note:'<strong>139.24–79.80.</strong> Chuba Hubbard 39.50 in a win that changed nothing. Nick started Dak Prescott for <strong>0.00</strong> with Patrick Mahomes on 13.92 behind him, and left 29.32 on the bench.'},
+   {w:'Owen', note:'<strong>131.88–76.04.</strong> Jordan Love started, and scored <strong>29.28</strong>. Owen’s verdict afterwards: <strong>“I regret ever benching Jordan Love. He can have my kids.”</strong> Alex managed 76.04 with CeeDee Lamb on 0.00.'},
+   {w:'Max', note:'<strong>117.36–117.20.</strong> Sixteen hundredths, the third-closest game ever played here, and it ended Ayush’s season. Jason Sanders kicked 18.00 of it.'},
+   {w:'Guzman', note:'<strong>116.98–95.38.</strong> Smith-Njigba 42.10 and a ninth straight alternating result — W L W L W L W L W since Week 6. Jon finishes <strong>3–11</strong> with the fewest points in the league, having benched Marvin Harrison Jr. and Konata Mumpfield.'},
+   {w:'Graham', note:'<strong>112.48–97.26.</strong> Chris Olave 27.60 at Olave Garden takes the East and the second bye. Graham left 23.90 on his bench and did not need a point of it.'}],
+
+  slate:{wk:15, games:[
+   {a:'Owen',b:'Guzman',pa:113.1,pb:114.5,fav:'Guzman',pct:52,po:'Quarter-final',
+    note:'The one to watch, and the tightest projection of the round \u2014 <strong>114.50 to 113.10</strong>, which is as close as these numbers get. Winner plays <strong>Bill</strong>. Loser is finished.<br><br>Owen leads the fixture <strong>7\u20132</strong> over nine meetings, and Guzman owns both exceptions. The second one is recent and it was this one: <strong>last year\u2019s Wildcard</strong>, when Guzman put <strong>177.02</strong> on Owen \u2014 still the seventh-highest score the league has recorded \u2014 knocked him out, and went on to win the Garrison. Owen had beaten him 134.96\u2013118.54 the week before. <strong>The defending champion is the six seed.</strong><br><br>The records say Owen, 10\u20134 against 8\u20136. The points say the opposite: <strong>Guzman outscored him over the season</strong>, 1603.36 to 1583.34, the only game of the round where the lower seed has the better total. Owen arrives having lost three in a row and then beaten Alex 131.88\u201376.04. Guzman arrives on 42.10 from Smith-Njigba and nine weeks of alternating results.'},
+   {a:'Alex',b:'James V',pa:120.8,pb:115.2,fav:'Alex',pct:56,po:'Quarter-final',
+    note:'The other quarter-final, and a rematch of the <strong>2022 Garrison final</strong>. Alex won that one <strong>124.60\u201347.50</strong> \u2014 James V had scored <strong>184.38</strong> in the semi the week before, the fourth-highest score in league history, and then produced <strong>the lowest total anyone has managed in a final</strong>. Winner plays <strong>Graham</strong>.<br><br>They are <strong>4\u20134</strong> all time and split this year: Alex 89.82\u201384.18 in Week 7, James V <strong>107.08\u2013102.80</strong> in Week 13, the second of those keeping his season alive. Nothing separates them on record either \u2014 both <strong>8\u20136</strong>, Alex fourth on 1691.76, James V fifth on 1612.86.<br><br>Alex has the second-most points in the league and the worse form of the two: <strong>four defeats in five</strong>, finishing with <strong>76.04</strong>, his lowest of the season. James V has won two straight and needed 35.14 from Josh Allen to get here. Last year he went <strong>2\u201312</strong>.'},
+   {a:'Michael',b:'Jon',pa:115.3,pb:92.8,fav:'Michael',pct:81,
+    note:'Losers bracket, and the two ends of the scoring table. <strong>Michael\u2019s 1614.06</strong> beat three of the six teams that made the real bracket; <strong>Jon\u2019s 1299.34</strong> is the fewest points anyone scored this season. Michael won their Week 8 meeting and leads <strong>5\u20133</strong>. He also won his last three games and missed anyway \u2014 one of only five teams in seven seasons to do that, and this year produced two of them.'},
+   {a:'Nick',b:'Max',pa:108.8,pb:108.2,fav:'Nick',pct:51,
+    note:'Losers bracket, and a coin toss \u2014 <strong>108.80 to 108.20</strong>. Max arrives having just ended Ayush\u2019s season by <strong>0.16</strong>, the third-closest game in 709. Nick arrives from the other extreme: he started Dak Prescott for <strong>0.00</strong> with Patrick Mahomes behind him and left <strong>29.32</strong> on the bench, more than anyone else in Week 14.'},
+   {a:'Brendan',b:'Bobby',pa:111.3,pb:100.0,fav:'Brendan',pct:63,
+    note:'Losers bracket. Brendan has <strong>won four straight</strong>, has the <strong>Rookie of the Year</strong> in Carnell Tate, owns the <strong>highest single score in league history</strong> at 188.36, and beat the best team in the league on Sunday with 160.08. He scored 140-plus in each of the last two weeks. None of it got him into the real bracket. He leads Bobby <strong>2\u20130</strong>.'},
+   {a:'Ayush',b:'James D',pa:106.2,pb:99.8,fav:'Ayush',pct:59,
+    note:'Losers bracket, four days after the worst way to miss. Ayush played a <strong>perfect lineup</strong> in Week 14 \u2014 <strong>0.00</strong> left on the bench, the only manager in the league to get the week exactly right \u2014 and lost by sixteen hundredths. Winning would not have got him in either. James D has one win in his last five and finishes <strong>4\u201310</strong>, a year after going 8\u20136 and making the bracket.'}]},
+};
+
+
+
+
+
+
+
+
+
+/* Issues that have been off the front page keep their article here. Putting a
+   week in the archive is one move: lift the object out of ISSUE and drop it in
+   under its week number. The front page always carries the newest. */
+const ISSUE_PAST={
+ 13:{
   yr:2026, wk:13, head:'Love Was On The Bench',
   deck:'Owen left 35.92 behind and lost the East with it. Graham and Alex both clinched, Bill is 12–1, three more teams are out, and the board has now gone three full weeks untouched.',
   photo:{src:'news/w13-hero.webp', h:734, focus:'38% 38%',
@@ -950,19 +1056,7 @@ const ISSUE={
     note:'The only game on the board where <strong>both teams are eliminated by losing it</strong>. Both are 6\u20137, both need the win and then help from above: Michael gets to <strong>23.1%</strong> with it, Nick to <strong>15.4%</strong>, and the loser is finished the moment the whistle goes. It is also the tightest projection of the week at <strong>113.40 to 111.00</strong>. Michael has the better points for by 31.46 and has won two of three.'},
    {a:'Ayush',b:'Max',pa:105.3,pb:107.5,fav:'Max',pct:53,
     note:'Ayush\u2019s season is this game: <strong>lose and he is out, win and he is 44.6%</strong> \u2014 still needing Guzman or James V to slip. He is the one 7\u20136 team the simulation dislikes, and the reason is the tiebreak: <strong>1369.10</strong> is 98.82 behind James V and 117.28 behind Guzman, so a three-way tie at 8\u20136 sends him home. Max is out, is the better-projected side, and has beaten him three times in four meetings.'}]},
-};
-
-
-
-
-
-
-
-
-/* Issues that have been off the front page keep their article here. Putting a
-   week in the archive is one move: lift the object out of ISSUE and drop it in
-   under its week number. The front page always carries the newest. */
-const ISSUE_PAST={
+},
  12:{
   yr:2026, wk:12, head:'Gibbs Might Have 60',
   deck:'Bill is 11–1, which nobody has ever been. Four men went for forty. Owen is through, Jon and James D are not, and the board went untouched for a second straight week.',
@@ -1947,6 +2041,7 @@ VIEWS.overview=()=>{
     const grid=E('div','gw');
     S.games.forEach(m=>{
       const c=E('div','card');
+      if(m.po){c.classList.add('po'); c.appendChild(E('div','potag',m.po));}
       const rec=n=>{const r=st.find(x=>x.m===n); return r?r.w+'–'+r.l:''};
       const h=pairRecord(m.a,m.b);
       const hd=E('div','hd'), mu=E('div','mu');
@@ -2224,7 +2319,8 @@ VIEWS.scorigami=()=>{
 /* MVPs as the league awarded them. Final; the ladder below is a live view of the
    current season, not a re-litigation of past awards. */
 const AWARDED={2020:'Davante Adams',2021:'Jonathan Taylor',2022:'Travis Kelce',
-  2023:'Christian McCaffrey',2024:"Ja'Marr Chase",2025:'Christian McCaffrey'};
+  2023:'Christian McCaffrey',2024:"Ja'Marr Chase",2025:'Christian McCaffrey',
+  2026:'Jahmyr Gibbs'};
 /* Who these people are, which the boxscores do not record. */
 /* Written to last a season: no live records, no in-progress year, nothing
    that moves week to week. */
@@ -2353,12 +2449,12 @@ const ABOUT={
 };
 
 /* Manager of the Year. Regular season only. */
-const COTY={2020:'Owen',2021:'Michael',2022:'James D',2023:'Ayush',2024:'Jon',2025:'Ayush'};
+const COTY={2020:'Owen',2021:'Michael',2022:'James D',2023:'Ayush',2024:'Jon',2025:'Ayush',2026:'Bill'};
 
 /* Rookie of the Year: the most regular season points started by anyone in his
    first NFL season. Drafted classes come off the league's own records; James
    Robinson came into 2020 undrafted and still outscored the lot. */
-const ROY={2020:['James Robinson',170.70],2021:['Najee Harris',241.00],2022:['Dameon Pierce',166.40],2023:['Puka Nacua',200.50],2024:['Jayden Daniels',239.52],2025:['Ashton Jeanty',183.40]};
+const ROY={2020:['James Robinson',170.70],2021:['Najee Harris',241.00],2022:['Dameon Pierce',166.40],2023:['Puka Nacua',200.50],2024:['Jayden Daniels',239.52],2025:['Ashton Jeanty',183.40],2026:['Carnell Tate',148.10]};
 
 /* Roster moves made after the last week in the archive, so no boxscore shows
    them yet. Clear each entry once the week it happened in has been pulled.
@@ -2400,7 +2496,7 @@ const RV_TABLE={
      TE 15-28 -- the second quarterback, third back, fourth receiver and second
      tight end of a fourteen-team league -- and their points per game averaged.
      Refreshed weekly; each week's figure is kept in RV_ASOF as it is replaced. */
-  2026:{QB:14.3317,RB:9.2603,WR:9.0102,TE:7.6528}};
+  2026:{QB:14.7212,RB:9.3412,WR:9.0983,TE:7.6730}};
 /* A baseline for an earlier week of the live season, needed only when the
    method behind the numbers changes mid-season: without it last week's
    ladder, and so this week's movement on it, would be scored against a
@@ -2423,7 +2519,8 @@ const RV_ASOF={2026:{
   /* Week 11 was the first week rebuilt by the reproducible method, and is
      pinned here as it was published when week 12 replaced it. */
   11:{QB:14.4714,RB:9.3857,WR:9.2500,TE:7.7214},
-  12:{QB:14.5260,RB:9.3496,WR:9.1823,TE:7.7242}}};
+  12:{QB:14.5260,RB:9.3496,WR:9.1823,TE:7.7242},
+  13:{QB:14.3317,RB:9.2603,WR:9.0102,TE:7.6528}}};
 const RV_YEARS=Object.keys(RV_TABLE).map(Number).sort((a,b)=>a-b);
 function rvFor(y,upto){
   if(upto&&RV_ASOF[y]&&RV_ASOF[y][upto]) return RV_ASOF[y][upto];
@@ -2493,7 +2590,8 @@ const LADDER_PUB={2026:{
  8:['Jahmyr Gibbs','Jaxon Smith-Njigba','Josh Allen','Brock Bowers','Kenneth Walker III','Puka Nacua','Amon-Ra St. Brown','Trey McBride','Joe Burrow','CeeDee Lamb','Tee Higgins','D\'Andre Swift','Bijan Robinson','James Cook','Jaylen Warren','Chuba Hubbard','Christian McCaffrey','Kyren Williams','Zay Flowers','Ashton Jeanty','Christian Watson','Matthew Golden','Bhayshul Tuten','Jonathan Taylor','Chris Olave','Brock Purdy','Kirk Cousins','Isaiah Likely','Derrick Henry','Drake Maye','George Kittle','Jared Goff','Tyler Shough','Malik Nabers','Javonte Williams','Matthew Stafford','Bucky Irving','Garrett Wilson','Ja\'Marr Chase','Jayden Daniels','Trevor Lawrence','Jameson Williams','Jordan Love','Luther Burden III','Dak Prescott','C.J. Stroud','Davante Adams','Caleb Williams','Parker Washington','Tucker Kraft','Tetairoa McMillan','Sam LaPorta','Mike Evans','George Pickens','Harold Fannin Jr.','Aaron Jones','Travis Kelce','Tyler Warren','Patrick Mahomes','Tony Pollard','Braelon Allen','Nico Collins','Juwan Johnson','T.J. Hockenson','Rhamondre Stevenson','Justin Jefferson','Michael Wilson','Quinshon Judkins','Chase Brown','Jalen Hurts','Drake London','Stefon Diggs','Jalen Coker','Bo Nix','Tre Tucker','Dalton Kincaid','Bryce Young','Colston Loveland','Deebo Samuel','Cam Skattebo','Dallas Goedert','Emeka Egbuka','Devaughn Vele','Emanuel Wilson','Sam Darnold','Kyle Pitts','Carnell Tate','Romeo Doubs','RJ Harvey','Kyler Murray','Denzel Boston','Michael Mayer','DK Metcalf','Blake Corum','Dalton Schultz','Alvin Kamara','Keenan Allen','Brenton Strange','Rome Odunze','Khalil Shakir','Rachaad White','Tyler Allgeier','Malik Washington','Jaylen Waddle','Josh Downs','Woody Marks','Keon Coleman','Ladd McConkey','Wan\'Dale Robinson','Ryan Flournoy','Jakobi Meyers','Omarion Hampton','Hunter Henry','Jacory Croskey-Merritt','Saquon Barkley','Kenyon Sadiq','Mark Andrews','DeMario Douglas','Jordan Addison','Terry McLaurin','KC Concepcion','David Montgomery','Jeremiyah Love','Brian Robinson Jr.','J.K. Dobbins','Jake Ferguson','Rashod Bateman','Xavier Worthy','Justin Herbert','Makai Lemon','Antonio Williams','Emmett Johnson','Dontayvion Wicks','Kalif Raymond','Tre\' Harris','MarShawn Lloyd','Chris Rodriguez Jr.','Chris Godwin','Keaton Mitchell','Daniel Jones','Rashid Shaheed','Brian Thomas Jr.','Jerry Jeudy','Kenneth Gainwell','TreVeyon Henderson','Marvin Harrison Jr.','Courtland Sutton','Mike Washington Jr.','Tyjae Spears','Kaelon Black','George Holani','Baker Mayfield','Quentin Johnston','Ray Davis'],
  9:["Jahmyr Gibbs", "Jaxon Smith-Njigba", "Brock Bowers", "Kenneth Walker III", "Puka Nacua", "Joe Burrow", "Josh Allen", "CeeDee Lamb", "Trey McBride", "Bijan Robinson", "Tee Higgins", "Matthew Golden", "Amon-Ra St. Brown", "Christian Watson", "James Cook", "Christian McCaffrey", "Jaylen Warren", "D'Andre Swift", "Brock Purdy", "Jordan Love", "Chuba Hubbard", "Isaiah Likely", "Kyren Williams", "George Kittle", "Chris Olave", "C.J. Stroud", "Bucky Irving", "Ashton Jeanty", "Drake Maye", "Ja'Marr Chase", "Jonathan Taylor", "Bhayshul Tuten", "Zay Flowers", "Tyler Shough", "Javonte Williams", "Kirk Cousins", "Derrick Henry", "Matthew Stafford", "Luther Burden III", "Travis Kelce", "Dak Prescott", "Jared Goff", "Jayden Daniels", "Trevor Lawrence", "Malik Nabers", "Harold Fannin Jr.", "Garrett Wilson", "Tyler Warren", "Sam LaPorta", "Juwan Johnson", "Tucker Kraft", "Tetairoa McMillan", "Davante Adams", "Patrick Mahomes", "Jameson Williams", "Caleb Williams", "Parker Washington", "Rhamondre Stevenson", "Mike Evans", "T.J. Hockenson", "George Pickens", "Nico Collins", "Tony Pollard", "Bryce Young", "Chase Brown", "Aaron Jones", "Bo Nix", "Colston Loveland", "Dallas Goedert", "Michael Wilson", "Dalton Kincaid", "Braelon Allen", "Quinshon Judkins", "Drake London", "Justin Jefferson", "Stefon Diggs", "Tre Tucker", "Cam Skattebo", "Jalen Coker", "Kyle Pitts", "Sam Darnold", "Michael Mayer", "Dalton Schultz", "Emeka Egbuka", "Denzel Boston", "Rome Odunze", "Blake Corum", "Devaughn Vele", "Carnell Tate", "RJ Harvey", "Brenton Strange", "DK Metcalf", "Hunter Henry", "Alvin Kamara", "Jakobi Meyers", "Khalil Shakir", "DeMario Douglas", "Mark Andrews", "Woody Marks", "KC Concepcion", "Keenan Allen", "Rachaad White", "Tyler Allgeier", "Jaylen Waddle", "Malik Washington", "Josh Downs", "Wan'Dale Robinson", "Saquon Barkley", "Ryan Flournoy", "Omarion Hampton", "Jake Ferguson", "Keon Coleman", "Makai Lemon", "Xavier Worthy", "Justin Herbert", "Jeremiyah Love", "Brian Robinson Jr.", "J.K. Dobbins", "Jordan Addison", "Emmett Johnson", "Chris Rodriguez Jr.", "Rashod Bateman", "Antonio Williams", "Kenneth Gainwell", "MarShawn Lloyd", "Courtland Sutton", "Tre' Harris", "Chris Godwin", "Keaton Mitchell", "Rashid Shaheed", "Quentin Johnston", "TreVeyon Henderson", "Marvin Harrison Jr.", "Mike Washington Jr.", "Kaelon Black", "Tyjae Spears", "Ray Davis"],
  11:["Jahmyr Gibbs", "Jaxon Smith-Njigba", "Joe Burrow", "Kenneth Walker III", "Brock Bowers", "CeeDee Lamb", "Josh Allen", "Brock Purdy", "Matthew Golden", "Amon-Ra St. Brown", "Trey McBride", "Christian McCaffrey", "Tee Higgins", "Bijan Robinson", "Dak Prescott", "George Pickens", "George Kittle", "Chuba Hubbard", "Isaiah Likely", "James Cook", "Christian Watson", "Ja'Marr Chase", "C.J. Stroud", "D'Andre Swift", "Jared Goff", "Chris Olave", "Jordan Love", "Zay Flowers", "Parker Washington", "Bucky Irving", "Jayden Daniels", "Patrick Mahomes", "Ashton Jeanty", "Jaylen Warren", "Garrett Wilson", "Matthew Stafford", "Javonte Williams", "Travis Kelce", "Derrick Henry", "Kirk Cousins", "Bhayshul Tuten", "Trevor Lawrence", "Drake Maye", "Harold Fannin Jr.", "Kyren Williams", "Tyler Shough", "Malik Nabers", "Nico Collins", "Jonathan Taylor", "Jameson Williams", "DJ Moore", "Mike Evans", "Luther Burden III", "Tetairoa McMillan", "T.J. Hockenson", "Tucker Kraft", "Sam LaPorta", "Tyler Warren", "Juwan Johnson", "Chase Brown", "Caleb Williams", "Tony Pollard", "Colston Loveland", "Deebo Samuel", "Justin Jefferson", "Bryce Young", "Aaron Jones", "Stefon Diggs", "Drake London", "Bo Nix", "Rashee Rice", "Michael Wilson", "Quinshon Judkins", "Dalton Kincaid", "Rhamondre Stevenson", "Dallas Goedert", "Cam Skattebo", "Braelon Allen", "Kyle Pitts", "Ollie Gordon II", "Carnell Tate", "Dalton Schultz", "Tre Tucker", "Emmett Johnson", "Josh Downs", "Emeka Egbuka", "Blake Corum", "Jalen Coker", "Devaughn Vele", "DK Metcalf", "Rome Odunze", "Michael Mayer", "Jakobi Meyers", "Hunter Henry", "Khalil Shakir", "Brenton Strange", "Mark Andrews", "Denzel Boston", "Justin Herbert", "Alvin Kamara", "Caleb Douglas", "KC Concepcion", "Malik Washington", "Keenan Allen", "Ryan Flournoy", "Omarion Hampton", "Jaylen Waddle", "Xavier Worthy", "Antonio Williams", "DeMario Douglas", "Saquon Barkley", "Wan'Dale Robinson", "Woody Marks", "Rachaad White", "Makai Lemon", "Keon Coleman", "Tyler Allgeier", "Rashod Bateman", "J.K. Dobbins", "Courtland Sutton", "Chris Godwin", "Kenneth Gainwell", "Brian Thomas Jr.", "Chris Rodriguez Jr.", "Malachi Fields", "MarShawn Lloyd", "Rashid Shaheed", "Keaton Mitchell", "Kaelon Black", "Mike Washington Jr.", "Ray Davis"],
- 12:["Jahmyr Gibbs", "Jaxon Smith-Njigba", "Joe Burrow", "CeeDee Lamb", "Kenneth Walker III", "Brock Bowers", "Chuba Hubbard", "Trey McBride", "Brock Purdy", "Amon-Ra St. Brown", "Christian McCaffrey", "Matthew Golden", "Josh Allen", "Dak Prescott", "Bijan Robinson", "Tee Higgins", "George Kittle", "George Pickens", "James Cook", "D'Andre Swift", "C.J. Stroud", "Christian Watson", "Chris Olave", "Jared Goff", "Isaiah Likely", "Zay Flowers", "Bucky Irving", "Javonte Williams", "Jordan Love", "Parker Washington", "Garrett Wilson", "Jonathan Taylor", "Ashton Jeanty", "Ja'Marr Chase", "Travis Kelce", "Trevor Lawrence", "Kyren Williams", "Patrick Mahomes", "Derrick Henry", "Bhayshul Tuten", "Matthew Stafford", "Drake Maye", "Jaylen Warren", "Malik Nabers", "Harold Fannin Jr.", "Tyler Shough", "Nico Collins", "Rhamondre Stevenson", "Jameson Williams", "Jayden Daniels", "Sam LaPorta", "T.J. Hockenson", "Kirk Cousins", "Caleb Williams", "Tetairoa McMillan", "Justin Jefferson", "Luther Burden III", "Mike Evans", "Tyler Warren", "Bryce Young", "Tony Pollard", "DJ Moore", "Deebo Samuel", "Tucker Kraft", "Juwan Johnson", "Aaron Jones", "Colston Loveland", "Drake London", "Carnell Tate", "Stefon Diggs", "Chase Brown", "Michael Wilson", "Quinshon Judkins", "Bo Nix", "Jalen Coker", "Rashee Rice", "Ollie Gordon II", "Emeka Egbuka", "Dalton Kincaid", "Blake Corum", "Rome Odunze", "Cam Skattebo", "Braelon Allen", "Dallas Goedert", "Dalton Schultz", "Emmett Johnson", "Michael Mayer", "DK Metcalf", "Kyle Pitts", "Jakobi Meyers", "Devaughn Vele", "Brenton Strange", "Josh Downs", "Hunter Henry", "Khalil Shakir", "KC Concepcion", "Tre Tucker", "Justin Herbert", "Omarion Hampton", "Denzel Boston", "Mark Andrews", "Caleb Douglas", "Jaylen Waddle", "Alvin Kamara", "Keenan Allen", "Ryan Flournoy", "Malik Washington", "Antonio Williams", "Xavier Worthy", "Makai Lemon", "DeMario Douglas", "Wan'Dale Robinson", "Woody Marks", "Chris Rodriguez Jr.", "Saquon Barkley", "Malachi Fields", "Tyler Allgeier", "Rachaad White", "Keon Coleman", "Rashod Bateman", "Chris Godwin", "J.K. Dobbins", "Courtland Sutton", "Kenneth Gainwell", "Brian Thomas Jr.", "MarShawn Lloyd", "Rashid Shaheed", "Keaton Mitchell", "Kaelon Black", "Mike Washington Jr.", "Ray Davis"]}};
+ 12:["Jahmyr Gibbs", "Jaxon Smith-Njigba", "Joe Burrow", "CeeDee Lamb", "Kenneth Walker III", "Brock Bowers", "Chuba Hubbard", "Trey McBride", "Brock Purdy", "Amon-Ra St. Brown", "Christian McCaffrey", "Matthew Golden", "Josh Allen", "Dak Prescott", "Bijan Robinson", "Tee Higgins", "George Kittle", "George Pickens", "James Cook", "D'Andre Swift", "C.J. Stroud", "Christian Watson", "Chris Olave", "Jared Goff", "Isaiah Likely", "Zay Flowers", "Bucky Irving", "Javonte Williams", "Jordan Love", "Parker Washington", "Garrett Wilson", "Jonathan Taylor", "Ashton Jeanty", "Ja'Marr Chase", "Travis Kelce", "Trevor Lawrence", "Kyren Williams", "Patrick Mahomes", "Derrick Henry", "Bhayshul Tuten", "Matthew Stafford", "Drake Maye", "Jaylen Warren", "Malik Nabers", "Harold Fannin Jr.", "Tyler Shough", "Nico Collins", "Rhamondre Stevenson", "Jameson Williams", "Jayden Daniels", "Sam LaPorta", "T.J. Hockenson", "Kirk Cousins", "Caleb Williams", "Tetairoa McMillan", "Justin Jefferson", "Luther Burden III", "Mike Evans", "Tyler Warren", "Bryce Young", "Tony Pollard", "DJ Moore", "Deebo Samuel", "Tucker Kraft", "Juwan Johnson", "Aaron Jones", "Colston Loveland", "Drake London", "Carnell Tate", "Stefon Diggs", "Chase Brown", "Michael Wilson", "Quinshon Judkins", "Bo Nix", "Jalen Coker", "Rashee Rice", "Ollie Gordon II", "Emeka Egbuka", "Dalton Kincaid", "Blake Corum", "Rome Odunze", "Cam Skattebo", "Braelon Allen", "Dallas Goedert", "Dalton Schultz", "Emmett Johnson", "Michael Mayer", "DK Metcalf", "Kyle Pitts", "Jakobi Meyers", "Devaughn Vele", "Brenton Strange", "Josh Downs", "Hunter Henry", "Khalil Shakir", "KC Concepcion", "Tre Tucker", "Justin Herbert", "Omarion Hampton", "Denzel Boston", "Mark Andrews", "Caleb Douglas", "Jaylen Waddle", "Alvin Kamara", "Keenan Allen", "Ryan Flournoy", "Malik Washington", "Antonio Williams", "Xavier Worthy", "Makai Lemon", "DeMario Douglas", "Wan'Dale Robinson", "Woody Marks", "Chris Rodriguez Jr.", "Saquon Barkley", "Malachi Fields", "Tyler Allgeier", "Rachaad White", "Keon Coleman", "Rashod Bateman", "Chris Godwin", "J.K. Dobbins", "Courtland Sutton", "Kenneth Gainwell", "Brian Thomas Jr.", "MarShawn Lloyd", "Rashid Shaheed", "Keaton Mitchell", "Kaelon Black", "Mike Washington Jr.", "Ray Davis"],
+ 13:["Jahmyr Gibbs", "Jaxon Smith-Njigba", "CeeDee Lamb", "Brock Purdy", "Kenneth Walker III", "Brock Bowers", "Trey McBride", "Christian McCaffrey", "Chuba Hubbard", "Amon-Ra St. Brown", "Joe Burrow", "Matthew Golden", "Josh Allen", "Bijan Robinson", "George Kittle", "James Cook", "Christian Watson", "Tee Higgins", "Dak Prescott", "George Pickens", "D'Andre Swift", "Isaiah Likely", "Bucky Irving", "Jared Goff", "C.J. Stroud", "Zay Flowers", "Ja'Marr Chase", "Chris Olave", "Justin Jefferson", "Parker Washington", "Jordan Love", "Javonte Williams", "Jonathan Taylor", "Ashton Jeanty", "Garrett Wilson", "Rhamondre Stevenson", "Kirk Cousins", "Harold Fannin Jr.", "Travis Kelce", "Jaylen Warren", "Tetairoa McMillan", "Derrick Henry", "Bhayshul Tuten", "Trevor Lawrence", "T.J. Hockenson", "Kyren Williams", "Malik Nabers", "Drake Maye", "Patrick Mahomes", "Caleb Williams", "Matthew Stafford", "Tyler Shough", "Sam LaPorta", "Drake London", "Carnell Tate", "Jameson Williams", "Nico Collins", "Luther Burden III", "Bryce Young", "Aaron Jones", "Tony Pollard", "Mike Evans", "Tyler Warren", "Deebo Samuel", "DJ Moore", "Dalton Kincaid", "Colston Loveland", "Tucker Kraft", "Chase Brown", "Rome Odunze", "Jayden Daniels", "Stefon Diggs", "Juwan Johnson", "Bo Nix", "Quinshon Judkins", "Michael Wilson", "Emeka Egbuka", "Blake Corum", "Jakobi Meyers", "Rashee Rice", "Cam Skattebo", "Ollie Gordon II", "Jalen Coker", "DK Metcalf", "Braelon Allen", "Dallas Goedert", "Kyle Pitts", "Khalil Shakir", "Josh Downs", "Michael Mayer", "Devaughn Vele", "Emmett Johnson", "KC Concepcion", "Ladd McConkey", "Hunter Henry", "Saquon Barkley", "Jacory Croskey-Merritt", "Brenton Strange", "Keenan Allen", "Dalton Schultz", "Tre Tucker", "Tyler Allgeier", "Jaylen Waddle", "Caleb Douglas", "Mark Andrews", "Denzel Boston", "Justin Herbert", "Omarion Hampton", "Ryan Flournoy", "Malik Washington", "Alvin Kamara", "DeMario Douglas", "Xavier Worthy", "Antonio Williams", "Makai Lemon", "Woody Marks", "Chris Rodriguez Jr.", "David Montgomery", "Wan'Dale Robinson", "Malachi Fields", "Rachaad White", "Keon Coleman", "Chris Godwin", "Rashod Bateman", "J.K. Dobbins", "Marvin Harrison Jr.", "Jordan Mason", "Courtland Sutton", "Kenneth Gainwell", "Brian Thomas Jr.", "MarShawn Lloyd", "Rico Dowdle", "Rashid Shaheed", "Quentin Johnston", "Keaton Mitchell", "Kaelon Black", "Mike Washington Jr.", "Ray Davis"]}};
 function mvpMoves(L){
   if(!L.lastWeek||L.weeks<2) return null;
   const pub=(LADDER_PUB[L.year]||{})[L.lastWeek-1], was={};
@@ -3483,16 +3581,20 @@ VIEWS.records=()=>{
   out.appendChild(secH('The Awards'));
   out.appendChild(E('p','lede','Every piece of hardware the league hands out, by season.'));
   const withMgr=(nm,mgr)=>nm+(mgr?' <span style="color:var(--muted)">('+mgr+')</span>':'');
-  const champs=Object.keys(CHAMP).map(Number).sort((a,b)=>b-a);
+  /* Rows are seasons whose regular season is finished, not seasons with a
+     champion: Manager of the Year, the MVP and Rookie of the Year are all
+     settled in week 14. The Garrison and the Agholor MVP wait for the final
+     and show a dash until it is played. */
+  const champs=SEASONS.filter(regDone).map(Number).sort((a,b)=>b-a);
   out.appendChild(tbl([
     {h:'Season',f:y=>String(y)},
-    {h:'Garrison',f:y=>'<img class="cup sm" src="trophy.png" alt="" width="109" height="360"><strong>'+CHAMP[y]+'</strong>'},
+    {h:'Garrison',f:y=>CHAMP[y]?('<img class="cup sm" src="trophy.png" alt="" width="109" height="360"><strong>'+CHAMP[y]+'</strong>'):'<span style="opacity:.5">—</span>'},
     {h:'Manager of the Year',f:y=>COTY[y]||'<span style="opacity:.5">—</span>'},
     {h:'Season MVP',f:y=>{const nm=AWARDED[y]; if(!nm)return '<span style="opacity:.5">—</span>';
       const r=mvpLadder(y).rows.find(x=>x.name===nm); return withMgr(nm,r&&r.mgr)}},
     {h:'Agholor MVP',f:y=>{const nm=agholor(y); return nm?withMgr(nm,heldBy(y,nm)):'<span style="opacity:.5">—</span>'}},
     {h:'Rookie of the Year',f:y=>ROY[y]?withMgr(ROY[y][0],startedMost(y,ROY[y][0])):'<span style="opacity:.5">—</span>'}
-  ],champs,{click:y=>go('managers',{m:CHAMP[y]})}));
+  ],champs,{click:y=>{if(CHAMP[y])go('managers',{m:CHAMP[y]})}}));
   const cn=E('div','note'); cn.style.marginTop='9px';
   cn.textContent='Manager of the Year is judged on the regular season. The Agholor MVP goes to the best player on the Garrison winner’s roster in the final.';
   out.appendChild(cn);
@@ -4241,7 +4343,7 @@ function render(){
   try{ m.appendChild(VIEWS[CUR]()); }
   catch(err){ m.appendChild(E('p','empty','Something went wrong rendering this view: '+err.message)); console.error(err); }
 }
-fetch('archive.3f3b26bc72.json').then(r=>r.json()).then(d=>{
+fetch('archive.6da056775f.json').then(r=>r.json()).then(d=>{
   prep(d);
   const last=SEASONS[SEASONS.length-1], lw=Math.max(...G.filter(g=>g.y===last).map(g=>g.w));
   $('#asof').textContent='Through Week '+lw+', '+last;
