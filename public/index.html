@@ -205,6 +205,7 @@ button.btn[aria-pressed="true"]:hover{color:var(--bg)}
 /* issue navigation: the bar above an article and the pager under it */
 .itop{display:flex;justify-content:space-between;align-items:center;gap:10px;
   margin-bottom:16px;flex-wrap:wrap}
+.itop .itl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .ipager{display:flex;gap:14px;margin-top:22px;flex-wrap:wrap}
 .ipager .sp{flex:1 1 220px}
 .ipager button{flex:1 1 220px;min-width:0;text-align:left;background:var(--panel);
@@ -1864,13 +1865,23 @@ function issuePager(w){
 VIEWS.issue=()=>{
   const out=E('div'), w=+STATE.iw, I=ISSUES[w];
   if(!I){ out.appendChild(E('p','empty','That issue has no article behind it.')); return out; }
-  const top=E('div','itop');
+  /* Left: back to the rack, then the issue before this one. Right: the issue
+     after. The left pair is wrapped so space-between keeps it together instead
+     of spreading three buttons across the row. */
+  const top=E('div','itop'), left=E('div','itl');
   const bk=E('button','btn','\u2190 All issues');
-  bk.onclick=()=>go('newsletters'); top.appendChild(bk);
-  const nxt=issueNeighbours(w).next;
-  if(nxt!==undefined){
-    const nb=E('button','btn','Week '+nxt+' \u2192');
-    nb.onclick=()=>go('issue',{iw:nxt}); top.appendChild(nb);
+  bk.onclick=()=>go('newsletters'); left.appendChild(bk);
+  const nb_=issueNeighbours(w);
+  if(nb_.prev!==undefined){
+    const pb=E('button','btn','\u2190 Week '+nb_.prev);
+    pb.title=ISSUES[nb_.prev].head;
+    pb.onclick=()=>go('issue',{iw:nb_.prev}); left.appendChild(pb);
+  }
+  top.appendChild(left);
+  if(nb_.next!==undefined){
+    const nb=E('button','btn','Week '+nb_.next+' \u2192');
+    nb.title=ISSUES[nb_.next].head;
+    nb.onclick=()=>go('issue',{iw:nb_.next}); top.appendChild(nb);
   }
   out.appendChild(top);
 
