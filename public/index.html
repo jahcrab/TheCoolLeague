@@ -4185,7 +4185,25 @@ function stealBase(){
       const k=p.pos+'\u0001'+RBUCKET(p.rd), v=acc.get(k)||acc.set(k,[0,0]).get(k);
       v[0]+=p.pts; v[1]++; });
   });
-  STEAL_BASE=new Map(); acc.forEach((v,k)=>STEAL_BASE.set(k,v[1]?v[0]/v[1]:0));
+  /* A pick is not expected to return more the later it is taken, but six drafts
+     give thin samples in the middle rounds and the raw averages do sometimes rise
+     (round 9-11 quarterbacks have out-returned round 7-8 ones, which is variance,
+     not a rule). Adjacent buckets are pooled until the series stops rising, so a
+     later pick is never held to a higher standard than an earlier one. */
+  STEAL_BASE=new Map();
+  new Set([...acc.keys()].map(k=>k.split('\u0001')[0])).forEach(pos=>{
+    const bk=[];
+    for(let b=1;b<=6;b++){ const v=acc.get(pos+'\u0001'+b);
+      if(v&&v[1]) bk.push({m:v[0]/v[1], w:v[1], bs:[b]}); }
+    for(let i=0;i<bk.length-1;){
+      if(bk[i].m < bk[i+1].m-1e-9){
+        const x=bk[i], z=bk[i+1];
+        bk.splice(i,2,{m:(x.m*x.w+z.m*z.w)/(x.w+z.w), w:x.w+z.w, bs:x.bs.concat(z.bs)});
+        if(i>0)i--;
+      } else i++;
+    }
+    bk.forEach(blk=>blk.bs.forEach(b=>STEAL_BASE.set(pos+'\u0001'+b, blk.m)));
+  });
   return STEAL_BASE;
 }
 /* The norm is a fourteen-week season, so a shorter one is pro-rated and every
