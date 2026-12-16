@@ -4167,7 +4167,31 @@ function startedBy(){     // regular season started points, by season and player
     })});
   return (DSEAS=m);
 }
-const DRAFT_RD=16, STEAL_FROM=9;
+const DRAFT_RD=16, STEAL_FROM=4;
+/* What a pick at this position, from this part of the board, normally returns
+   to the man who drafted him. Pooled across every season: one season's fourteen
+   picks a round is noise. 2020 ran thirteen weeks, so its points are scaled to a
+   fourteen-week season before they go in. Without the positional split the award
+   goes to a quarterback nearly every year, because a round average taken across
+   positions is one QBs clear by default; without the round split it goes to the
+   best sixteenth-rounder, which is how kickers used to win it. */
+const RBUCKET=rd=>rd<=2?1:rd<=4?2:rd<=6?3:rd<=8?4:rd<=11?5:6;
+let STEAL_BASE=null;
+function stealBase(){
+  if(STEAL_BASE)return STEAL_BASE;
+  const acc=new Map();
+  SEASONS.forEach(y=>{ if((REG_LAST[y]||14)<14)return;   // 2020 ran thirteen weeks; it sets no norm
+    draftBoard(y).picks.forEach(p=>{ if(!p.pos)return;
+      const k=p.pos+'\u0001'+RBUCKET(p.rd), v=acc.get(k)||acc.set(k,[0,0]).get(k);
+      v[0]+=p.pts; v[1]++; });
+  });
+  STEAL_BASE=new Map(); acc.forEach((v,k)=>STEAL_BASE.set(k,v[1]?v[0]/v[1]:0));
+  return STEAL_BASE;
+}
+/* The norm is a fourteen-week season, so a shorter one is pro-rated and every
+   surplus stays in the real points of its own year. */
+const stealOver=(p,y)=>p.pts-(stealBase().get(p.pos+'\u0001'+RBUCKET(p.rd))||0)
+  *Math.min(1,(REG_LAST[y]||14)/14);
 const DBOARD=new Map();
 function draftBoard(y){
   if(DBOARD.has(y))return DBOARD.get(y);
@@ -4245,11 +4269,10 @@ VIEWS.draft=()=>{
       (only?' The only draft-pick trade in league history.':'')));
   }
 
-  // the three picks people still bring up. Measuring the steal by how far a man
-  // outran his slot just crowns the best sixteenth-rounder every time, so it is
-  // simply the biggest score out of the back half of the draft.
+  // the three picks people still bring up. The steal is the pick who most
+  // outran what his position returns from that part of the board — see stealBase.
   const best=(arr,f)=>arr.length?arr.reduce((a,b)=>f(b)>f(a)?b:a):null;
-  const steal=best(B.picks.filter(p=>p.rd>=STEAL_FROM),p=>p.pts);
+  const steal=best(B.picks.filter(p=>p.rd>=STEAL_FROM&&p.pos&&p.st),p=>stealOver(p,y));
   // the bust is about the player, not the manager: the fewest points anyone got
   // out of a first-three-rounds pick all year. A tie goes to whoever went earlier.
   const bust=B.picks.filter(p=>p.ov<=B.n*3)
@@ -4263,17 +4286,19 @@ VIEWS.draft=()=>{
     if(p.id!==null) nm.onclick=()=>go('players',{p:p.id});
     const line=E('p'); line.style.margin='2px 0 4px'; line.appendChild(nm);
     c.appendChild(line);
+    const tail = note==='all' ? ' all season'
+      : note==='steal' ? ', '+Math.round(stealOver(p,y))+' clear of the going rate for a round-'+p.rd+' '+p.pos
+      : ', '+ord(p.fin)+' of the class';
     c.appendChild(E('p','lede','Round '+p.rd+', pick '+p.pk+' to '+p.mgr+'  \u00b7  '+
-      f2(note==='all'?p.allPts:p.pts)+' pts'+(note==='all'?' all season':', '+ord(p.fin)+' of the class')));
+      f2(note==='all'?p.allPts:p.pts)+' pts'+tail));
     return c;
   };
   const g=E('div','ap'), sofar=CHAMP[y]?'':' so far';   // a season still running has no verdict yet
-  g.appendChild(card('Steal of the draft'+sofar,steal));
+  g.appendChild(card('Steal of the draft'+sofar,steal,'steal'));
   g.appendChild(card('Draft-day bust'+sofar,bust,'all'));
   g.appendChild(card('Mr. Irrelevant',lastSlot&&lastSlot.p));
   out.appendChild(g);
-  out.appendChild(E('p','lede','The steal is the most points a manager got out of his own round '+
-    STEAL_FROM+'-or-later pick, counting only weeks the man was in his lineup. The bust has nothing to do with managers: it is the first-three-rounds pick who scored the fewest points for anybody all season.'));
+  out.appendChild(E('p','lede','The steal is the pick, from round '+STEAL_FROM+' on, who most outscored what his position normally returns from that part of the board — counting only the weeks he was in his drafter’s lineup. Measuring it by raw points instead crowns a kicker or a quarterback nearly every year. The bust has nothing to do with managers: it is the first-three-rounds pick who scored the fewest points for anybody all season.'));
 
   // one row, whichever way the board is sliced: the slot, the man, and the
   // thing the other column already tells you (his manager, or what he scored)
