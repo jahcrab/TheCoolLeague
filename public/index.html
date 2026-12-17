@@ -3746,36 +3746,49 @@ VIEWS.managers=()=>{
    bench column is what the lineup he set left behind: the most those same slots
    could have scored, less what they did. Regular season only. None of it decides
    an award; it is here so the argument has numbers behind it. */
-const MSTAT=new Map();
+/* Three parts of managing a team, worked out for a whole season at once because
+   one of them needs every roster in view. Draft asks whether his picks were good,
+   counting what each man did for anybody: trading a good player away is not a bad
+   pick, and the column used to say it was. Moves is the churn, both sides of it --
+   every point he started from a man who was not his on week one, less every point
+   his own week one men went on to score for somebody else. Gross acquisitions
+   flattered the traders exactly as much as the draft column punished them. Bench
+   is the page's own weekBench. Regular season only. */
 /* The bench gap is the page's own weekBench -- the best legal lineup the roster
    allowed less the one that was set -- memoised so a profile does not recompute
    every week of every season for each manager it draws. */
 const WBENCH=new Map();
 function benchOf(y,w){const k=y+'|'+w; if(!WBENCH.has(k))WBENCH.set(k,weekBench(y,w)); return WBENCH.get(k)}
-function mgrSeason(y,m){
-  const key=y+'|'+m; if(MSTAT.has(key))return MSTAT.get(key);
-  let dva=0;
-  draftBoard(y).picks.forEach(p=>{ if(p.pos&&owns(p.mgr,m)) dva+=stealOver(p,y) });
+const MSTAT=new Map();
+function seasonStats(y){
+  if(MSTAT.has(y))return MSTAT.get(y);
+  const men=new Set();
+  D.tw.forEach(t=>{ if(t[0]===y&&t[2]===BR_REG) credits(D.mgrs[t[3]]).forEach(n=>men.add(n)) });
+  const out=new Map(); men.forEach(n=>out.set(n,{dva:0,wta:0,bench:0}));
+  const add=(team,k,v)=>credits(team).forEach(n=>{ const o=out.get(n); if(o)o[k]+=v });
+  draftBoard(y).picks.forEach(p=>{ if(p.pos) add(p.mgr,'dva',classOver(p,y)) });
   let w0=Infinity;
   D.tw.forEach(t=>{ if(t[0]===y&&t[2]===BR_REG&&t[1]<w0) w0=t[1] });
-  const wk1=new Set();
-  D.tw.forEach(t=>{ if(t[0]===y&&t[2]===BR_REG&&t[1]===w0&&owns(D.mgrs[t[3]],m))
-    t[7].forEach(e=>wk1.add(e[2])) });
-  let wta=0, bench=0; const weeks=new Set();
+  const w1=new Map();
+  D.tw.forEach(t=>{ if(t[0]===y&&t[2]===BR_REG&&t[1]===w0)
+    t[7].forEach(e=>w1.set(e[2],D.mgrs[t[3]])) });
+  const weeks=new Set();
   D.tw.forEach(t=>{
     if(t[0]!==y||t[2]!==BR_REG)return;
     weeks.add(t[1]);
-    if(!owns(D.mgrs[t[3]],m))return;
-    t[7].forEach(e=>{ if(e[1]===1&&!wk1.has(e[2])) wta+=e[4] });
+    const team=D.mgrs[t[3]];
+    t[7].forEach(e=>{
+      if(e[1]!==1)return;
+      const from=w1.get(e[2]);
+      if(from===team)return;                 // his own man all along
+      add(team,'wta',e[4]);                  // what the churn brought in
+      if(from!==undefined) add(from,'wta',-e[4]);   // and what it cost the man who had him
+    });
   });
-  weeks.forEach(w=>benchOf(y,w).forEach((v,name)=>{ if(owns(name,m)) bench+=v.pts }));
-  const v={dva:dva,wta:wta,bench:bench}; MSTAT.set(key,v); return v;
+  weeks.forEach(w=>benchOf(y,w).forEach((v,team)=>add(team,'bench',v.pts)));
+  MSTAT.set(y,out); return out;
 }
-/* A bare total says nothing on its own: 352 off the wire is a fine year or a
-   poor one depending on the season around it. Each figure carries where it
-   stood among that season's managers, best first -- and for the bench, best
-   means least left behind. Rounded to whole points, because a number drawn off
-   a fitted curve has no business showing hundredths. */
+const mgrSeason=(y,m)=>seasonStats(y).get(m)||{dva:0,wta:0,bench:0};
 const MRANK=new Map();
 function mgrRank(y,m,k){
   const key=y+'|'+k;
@@ -3886,13 +3899,13 @@ function mgrDetail(m){
     {h:'PF',r:true,n:true,f:s=>f2(s.pf)},{h:'PA',r:true,n:true,f:s=>f2(s.pa)},
     {h:'PF/G',r:true,n:true,f:s=>f2(s.pf/s.g)},
     {h:'Draft',r:true,n:true,sm:false,f:s=>statCell(s.y,m,'dva')},
-    {h:'Waivers',r:true,n:true,sm:false,f:s=>statCell(s.y,m,'wta')},
+    {h:'Moves',r:true,n:true,sm:false,f:s=>statCell(s.y,m,'wta')},
     {h:'Lineup',r:true,n:true,sm:false,f:s=>statCell(s.y,m,'bench')},
     {h:'Postseason',r:true,f:s=>poLab(s.y,m)}
   ],yrs,{click:s=>go('games',{y:s.y,w:null,focus:m})}));
   /* E() sets textContent, so this one is built as HTML by hand */
   const sx=E('p','lede');
-  sx.innerHTML='Three parts of managing a team, each against a yardstick, and above zero is always the good side. <strong>Draft</strong>: what his own picks returned against what those slots are worth \u2014 a pick he cut returns nothing, so it comes off at full expected value. <strong>Waivers</strong>: what he started from men who were not on his week one roster, against what the rest of the league managed that season. <strong>Lineup</strong>: how much less he left on his bench than the field, the bench being the most those same slots could have scored less what they did. Regular season only. The small figure is his placing among the men who managed that season, best first. None of it decides an award.';
+  sx.innerHTML='Three parts of managing a team, each against a yardstick, and above zero is always the good side. <strong>Draft</strong>: what his picks were worth against what those slots usually return, counting what each man scored for anybody \u2014 trading a good player away is not a bad pick. <strong>Moves</strong>: every point he started from a man who was not his on week one, less every point his own week one men went on to score elsewhere \u2014 so a trade is counted on both sides \u2014 set against the rest of the league that season. <strong>Lineup</strong>: how much less he left on his bench than the field, the bench being the most those same slots could have scored less what they did. Regular season only. The small figure is his placing among the men who managed that season, best first. None of it decides an award.';
   out.appendChild(sx);
 
   out.appendChild(secH('Head to Head'));
@@ -4283,16 +4296,20 @@ const DRAFT_RD=16, STEAL_FROM=4;
    allowed to rise. The positional split matters too: without it the award goes to
    a quarterback nearly every year, because an average taken across positions is
    one QBs clear by default. */
-let STEAL_FIT=null;
-function stealFit(){
-  if(STEAL_FIT)return STEAL_FIT;
+/* One fitting routine, two curves. The steal of the draft asks what a pick gave
+   the man who made it, so it fits on that. The manager pages ask whether he
+   drafted well, which is a different question: a man who takes Joe Burrow in the
+   fifth and trades him did not draft badly, so that curve fits on what the player
+   did for anybody. Keeping both means neither question has to borrow the other's
+   answer. */
+function fitPicks(val){
   const cell=new Map();
   SEASONS.forEach(y=>{ if((REG_LAST[y]||14)<14)return;   // 2020 ran thirteen weeks; it sets no norm
     draftBoard(y).picks.forEach(p=>{ if(!p.pos)return;
       const k=p.pos+'\u0001'+p.rd, v=cell.get(k)||cell.set(k,[0,0]).get(k);
-      v[0]+=p.pts; v[1]++; });
+      v[0]+=val(p); v[1]++; });
   });
-  STEAL_FIT=new Map();
+  const F=new Map();
   new Set([...cell.keys()].map(k=>k.split('\u0001')[0])).forEach(pos=>{
     const xs=[];
     for(let r=1;r<=DRAFT_RD;r++){ const v=cell.get(pos+'\u0001'+r);
@@ -4303,18 +4320,23 @@ function stealFit(){
     const num=xs.reduce((t,x)=>t+x[2]*(x[0]-mx)*(x[1]-my),0);
     const den=xs.reduce((t,x)=>t+x[2]*(x[0]-mx)*(x[0]-mx),0);
     const b=den?Math.min(0,num/den):0;
-    STEAL_FIT.set(pos,{a:my-b*mx, b:b, first:xs[0][0]});
+    F.set(pos,{a:my-b*mx, b:b, first:xs[0][0]});
   });
-  return STEAL_FIT;
+  return F;
 }
+let STEAL_FIT=null, CLASS_FIT=null;
+const stealFit=()=>STEAL_FIT||(STEAL_FIT=fitPicks(p=>p.pts));
+const classFit=()=>CLASS_FIT||(CLASS_FIT=fitPicks(p=>p.allPts));
 /* The curve is a fourteen-week norm, so a shorter season is pro-rated and every
    surplus stays in the real points of its own year. Rounds before a position was
    ever drafted hold that position's first fitted value rather than extrapolating. */
-function stealExp(pos,rd,y){
-  const f=stealFit().get(pos); if(!f)return 0;
+function expOf(F,pos,rd,y){
+  const f=F.get(pos); if(!f)return 0;
   return Math.max(0, Math.exp(f.a+f.b*Math.max(rd,f.first))-1)*Math.min(1,(REG_LAST[y]||14)/14);
 }
+const stealExp=(pos,rd,y)=>expOf(stealFit(),pos,rd,y);
 const stealOver=(p,y)=>p.pts-stealExp(p.pos,p.rd,y);
+const classOver=(p,y)=>p.allPts-expOf(classFit(),p.pos,p.rd,y);
 const DBOARD=new Map();
 function draftBoard(y){
   if(DBOARD.has(y))return DBOARD.get(y);
