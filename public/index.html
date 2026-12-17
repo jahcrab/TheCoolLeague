@@ -3794,12 +3794,31 @@ function mgrRank(y,m,k){
   }
   return MRANK.get(key).get(m);
 }
-function statCell(y,m,k,sign){
-  const v=mgrSeason(y,m)[k], r=mgrRank(y,m,k);
-  const n=sign?((v>=0?'+':'\u2212')+Math.round(Math.abs(v))):Math.round(v);
-  const c=sign?' style="color:var(--'+(v>=0?'good':'bad')+')"':'';
+/* All three columns read the same way: above zero is better than the field,
+   below is worse. Draft has its own zero -- what the slot was worth -- while
+   waivers and the lineup are set against what the rest of the league managed
+   that season. The lineup column flips sign, because leaving less on the bench
+   than everybody else is the good outcome. */
+const MAVG=new Map();
+function mgrAvg(y,k){
+  const key=y+'|'+k;
+  if(!MAVG.has(key)){
+    const mg=new Set();
+    D.tw.forEach(t=>{ if(t[0]===y&&t[2]===BR_REG) credits(D.mgrs[t[3]]).forEach(n=>mg.add(n)) });
+    let tot=0; mg.forEach(n=>tot+=mgrSeason(y,n)[k]);
+    MAVG.set(key, mg.size?tot/mg.size:0);
+  }
+  return MAVG.get(key);
+}
+const vsField=(y,m,k)=>k==='dva' ? mgrSeason(y,m).dva
+  : k==='bench' ? mgrAvg(y,'bench')-mgrSeason(y,m).bench
+  : mgrSeason(y,m).wta-mgrAvg(y,'wta');
+function statCell(y,m,k){
+  const v=vsField(y,m,k), r=mgrRank(y,m,k);
+  const n=(v>=0?'+':'\u2212')+Math.round(Math.abs(v));
   // no placing rather than a broken one, should a man ever fall outside the field
-  return '<span'+c+'>'+n+'</span>'+(r?'<span class="rk">'+ord(r)+'</span>':'');
+  return '<span style="color:var(--'+(v>=0?'good':'bad')+')">'+n+'</span>'+
+         (r?'<span class="rk">'+ord(r)+'</span>':'');
 }
 
 
@@ -3866,14 +3885,14 @@ function mgrDetail(m){
     {h:'Rec',n:true,f:s=>s.w+'-'+s.l},
     {h:'PF',r:true,n:true,f:s=>f2(s.pf)},{h:'PA',r:true,n:true,f:s=>f2(s.pa)},
     {h:'PF/G',r:true,n:true,f:s=>f2(s.pf/s.g)},
-    {h:'Draft',r:true,n:true,sm:false,f:s=>statCell(s.y,m,'dva',true)},
-    {h:'Waivers',r:true,n:true,sm:false,f:s=>statCell(s.y,m,'wta',false)},
-    {h:'Left on bench',r:true,n:true,sm:false,f:s=>statCell(s.y,m,'bench',false)},
+    {h:'Draft',r:true,n:true,sm:false,f:s=>statCell(s.y,m,'dva')},
+    {h:'Waivers',r:true,n:true,sm:false,f:s=>statCell(s.y,m,'wta')},
+    {h:'Lineup',r:true,n:true,sm:false,f:s=>statCell(s.y,m,'bench')},
     {h:'Postseason',r:true,f:s=>poLab(s.y,m)}
   ],yrs,{click:s=>go('games',{y:s.y,w:null,focus:m})}));
   /* E() sets textContent, so this one is built as HTML by hand */
   const sx=E('p','lede');
-  sx.innerHTML='<strong>Draft</strong> is what his own picks returned against what those slots are worth \u2014 a pick he cut counts as nothing, so it comes off at its full expected value. <strong>Waivers</strong> is everything he started from men who were not on his week one roster. <strong>Left on bench</strong> is the most those same lineup slots could have scored, less what they did. Regular season only. The small figure is where he stood among that season\u2019s fourteen, best first \u2014 on the bench column, best means least left behind. None of it decides an award.';
+  sx.innerHTML='Three parts of managing a team, each against a yardstick, and above zero is always the good side. <strong>Draft</strong>: what his own picks returned against what those slots are worth \u2014 a pick he cut returns nothing, so it comes off at full expected value. <strong>Waivers</strong>: what he started from men who were not on his week one roster, against what the rest of the league managed that season. <strong>Lineup</strong>: how much less he left on his bench than the field, the bench being the most those same slots could have scored less what they did. Regular season only. The small figure is his placing among the men who managed that season, best first. None of it decides an award.';
   out.appendChild(sx);
 
   out.appendChild(secH('Head to Head'));
