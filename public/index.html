@@ -531,6 +531,8 @@ figcaption{font-size:13px;color:var(--muted);line-height:1.4;margin-top:7px;padd
 @media (min-width:520px){.hon .k{min-width:11.4em}}
 .hon .v{font-family:var(--f-data);font-size:13.5px;color:var(--fg)}
 .hon .v .who{color:var(--muted);font-family:var(--f-body);font-size:14px}
+.rk{font-family:var(--f-mono,ui-monospace,monospace);font-size:10px;letter-spacing:.03em;
+  opacity:.45;margin-left:7px;font-variant-numeric:tabular-nums}
 .hon .dots{letter-spacing:2px}
 .cup{height:42px;width:auto;vertical-align:-14px;margin-right:5px}
 .cup.sm{height:32px;vertical-align:-11px;margin-right:7px}
@@ -3769,7 +3771,30 @@ function mgrSeason(y,m){
   weeks.forEach(w=>benchOf(y,w).forEach((v,name)=>{ if(owns(name,m)) bench+=v.pts }));
   const v={dva:dva,wta:wta,bench:bench}; MSTAT.set(key,v); return v;
 }
-const signed=v=>'<span style="color:var(--'+(v>=0?'good':'bad')+')">'+(v>=0?'+':'\u2212')+f2(Math.abs(v))+'</span>';
+/* A bare total says nothing on its own: 352 off the wire is a fine year or a
+   poor one depending on the season around it. Each figure carries where it
+   stood among that season's managers, best first -- and for the bench, best
+   means least left behind. Rounded to whole points, because a number drawn off
+   a fitted curve has no business showing hundredths. */
+const MRANK=new Map();
+function mgrRank(y,m,k){
+  const key=y+'|'+k;
+  if(!MRANK.has(key)){
+    const mg=[...new Set(D.tw.filter(t=>t[0]===y&&t[2]===BR_REG).map(t=>D.mgrs[t[3]]))];
+    const v=mg.map(n=>[n,mgrSeason(y,n)[k]]);
+    v.sort((x,z)=>k==='bench'?x[1]-z[1]:z[1]-x[1]);
+    const r=new Map(); v.forEach((e,i)=>r.set(e[0],i+1));
+    MRANK.set(key,r);
+  }
+  return MRANK.get(key).get(m);
+}
+function statCell(y,m,k,sign){
+  const v=mgrSeason(y,m)[k], r=mgrRank(y,m,k);
+  const n=sign?((v>=0?'+':'\u2212')+Math.round(Math.abs(v))):Math.round(v);
+  const c=sign?' style="color:var(--'+(v>=0?'good':'bad')+')"':'';
+  return '<span'+c+'>'+n+'</span><span class="rk">'+ord(r)+'</span>';
+}
+
 
 /* The man a manager keeps writing into the lineup, counted off the same index
    the player pages use so that the two can never disagree: consolation weeks
@@ -3834,14 +3859,14 @@ function mgrDetail(m){
     {h:'Rec',n:true,f:s=>s.w+'-'+s.l},
     {h:'PF',r:true,n:true,f:s=>f2(s.pf)},{h:'PA',r:true,n:true,f:s=>f2(s.pa)},
     {h:'PF/G',r:true,n:true,f:s=>f2(s.pf/s.g)},
-    {h:'Draft',r:true,n:true,sm:false,f:s=>signed(mgrSeason(s.y,m).dva)},
-    {h:'Waivers',r:true,n:true,sm:false,f:s=>f2(mgrSeason(s.y,m).wta)},
-    {h:'Left on bench',r:true,n:true,sm:false,f:s=>f2(mgrSeason(s.y,m).bench)},
+    {h:'Draft',r:true,n:true,sm:false,f:s=>statCell(s.y,m,'dva',true)},
+    {h:'Waivers',r:true,n:true,sm:false,f:s=>statCell(s.y,m,'wta',false)},
+    {h:'Left on bench',r:true,n:true,sm:false,f:s=>statCell(s.y,m,'bench',false)},
     {h:'Postseason',r:true,f:s=>poLab(s.y,m)}
   ],yrs,{click:s=>go('games',{y:s.y,w:null,focus:m})}));
   /* E() sets textContent, so this one is built as HTML by hand */
   const sx=E('p','lede');
-  sx.innerHTML='<strong>Draft</strong> is what his own picks returned against what those slots are worth \u2014 a pick he cut counts as nothing, so it comes off at its full expected value. <strong>Waivers</strong> is everything he started from men who were not on his week one roster. <strong>Left on bench</strong> is the most those same lineup slots could have scored, less what they did. Regular season only, and none of it decides an award.';
+  sx.innerHTML='<strong>Draft</strong> is what his own picks returned against what those slots are worth \u2014 a pick he cut counts as nothing, so it comes off at its full expected value. <strong>Waivers</strong> is everything he started from men who were not on his week one roster. <strong>Left on bench</strong> is the most those same lineup slots could have scored, less what they did. Regular season only. The small figure is where he stood among that season\u2019s fourteen, best first \u2014 on the bench column, best means least left behind. None of it decides an award.';
   out.appendChild(sx);
 
   out.appendChild(secH('Head to Head'));
