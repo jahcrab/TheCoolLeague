@@ -3780,10 +3780,16 @@ const MRANK=new Map();
 function mgrRank(y,m,k){
   const key=y+'|'+k;
   if(!MRANK.has(key)){
-    const mg=[...new Set(D.tw.filter(t=>t[0]===y&&t[2]===BR_REG).map(t=>D.mgrs[t[3]]))];
-    const v=mg.map(n=>[n,mgrSeason(y,n)[k]]);
+    /* The field is the men credited that season, not the team names: Max and
+       Graham shared one roster in 2020, so ranking by team name left neither of
+       them in the table. A shared team gives both the same placing, and so does
+       any genuine tie. */
+    const mg=new Set();
+    D.tw.forEach(t=>{ if(t[0]===y&&t[2]===BR_REG) credits(D.mgrs[t[3]]).forEach(n=>mg.add(n)) });
+    const v=[...mg].map(n=>[n,mgrSeason(y,n)[k]]);
     v.sort((x,z)=>k==='bench'?x[1]-z[1]:z[1]-x[1]);
-    const r=new Map(); v.forEach((e,i)=>r.set(e[0],i+1));
+    const r=new Map();
+    v.forEach((e,i)=>r.set(e[0], i&&Math.abs(v[i-1][1]-e[1])<1e-9 ? r.get(v[i-1][0]) : i+1));
     MRANK.set(key,r);
   }
   return MRANK.get(key).get(m);
@@ -3792,7 +3798,8 @@ function statCell(y,m,k,sign){
   const v=mgrSeason(y,m)[k], r=mgrRank(y,m,k);
   const n=sign?((v>=0?'+':'\u2212')+Math.round(Math.abs(v))):Math.round(v);
   const c=sign?' style="color:var(--'+(v>=0?'good':'bad')+')"':'';
-  return '<span'+c+'>'+n+'</span><span class="rk">'+ord(r)+'</span>';
+  // no placing rather than a broken one, should a man ever fall outside the field
+  return '<span'+c+'>'+n+'</span>'+(r?'<span class="rk">'+ord(r)+'</span>':'');
 }
 
 
