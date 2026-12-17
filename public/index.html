@@ -3736,6 +3736,41 @@ VIEWS.managers=()=>{
   return out;
 };
 
+/* Three measures of management the record alone does not show, worked out the
+   same way for every season since 2020. The draft column is what a man's own
+   picks returned against what those slots are worth -- a pick he cut counts as
+   nothing, so it goes in at its full expected value as a loss. The waiver column
+   is everything he started from men who were not on his week one roster. The
+   bench column is what the lineup he set left behind: the most those same slots
+   could have scored, less what they did. Regular season only. None of it decides
+   an award; it is here so the argument has numbers behind it. */
+const MSTAT=new Map();
+/* The bench gap is the page's own weekBench -- the best legal lineup the roster
+   allowed less the one that was set -- memoised so a profile does not recompute
+   every week of every season for each manager it draws. */
+const WBENCH=new Map();
+function benchOf(y,w){const k=y+'|'+w; if(!WBENCH.has(k))WBENCH.set(k,weekBench(y,w)); return WBENCH.get(k)}
+function mgrSeason(y,m){
+  const key=y+'|'+m; if(MSTAT.has(key))return MSTAT.get(key);
+  let dva=0;
+  draftBoard(y).picks.forEach(p=>{ if(p.pos&&owns(p.mgr,m)) dva+=stealOver(p,y) });
+  let w0=Infinity;
+  D.tw.forEach(t=>{ if(t[0]===y&&t[2]===BR_REG&&t[1]<w0) w0=t[1] });
+  const wk1=new Set();
+  D.tw.forEach(t=>{ if(t[0]===y&&t[2]===BR_REG&&t[1]===w0&&owns(D.mgrs[t[3]],m))
+    t[7].forEach(e=>wk1.add(e[2])) });
+  let wta=0, bench=0; const weeks=new Set();
+  D.tw.forEach(t=>{
+    if(t[0]!==y||t[2]!==BR_REG)return;
+    weeks.add(t[1]);
+    if(!owns(D.mgrs[t[3]],m))return;
+    t[7].forEach(e=>{ if(e[1]===1&&!wk1.has(e[2])) wta+=e[4] });
+  });
+  weeks.forEach(w=>benchOf(y,w).forEach((v,name)=>{ if(owns(name,m)) bench+=v.pts }));
+  const v={dva:dva,wta:wta,bench:bench}; MSTAT.set(key,v); return v;
+}
+const signed=v=>'<span style="color:var(--'+(v>=0?'good':'bad')+')">'+(v>=0?'+':'\u2212')+f2(Math.abs(v))+'</span>';
+
 /* The man a manager keeps writing into the lineup, counted off the same index
    the player pages use so that the two can never disagree: consolation weeks
    are out, as they are everywhere else here, and a shared team credits both
@@ -3799,8 +3834,15 @@ function mgrDetail(m){
     {h:'Rec',n:true,f:s=>s.w+'-'+s.l},
     {h:'PF',r:true,n:true,f:s=>f2(s.pf)},{h:'PA',r:true,n:true,f:s=>f2(s.pa)},
     {h:'PF/G',r:true,n:true,f:s=>f2(s.pf/s.g)},
+    {h:'Draft',r:true,n:true,sm:false,f:s=>signed(mgrSeason(s.y,m).dva)},
+    {h:'Waivers',r:true,n:true,sm:false,f:s=>f2(mgrSeason(s.y,m).wta)},
+    {h:'Left on bench',r:true,n:true,sm:false,f:s=>f2(mgrSeason(s.y,m).bench)},
     {h:'Postseason',r:true,f:s=>poLab(s.y,m)}
   ],yrs,{click:s=>go('games',{y:s.y,w:null,focus:m})}));
+  /* E() sets textContent, so this one is built as HTML by hand */
+  const sx=E('p','lede');
+  sx.innerHTML='<strong>Draft</strong> is what his own picks returned against what those slots are worth \u2014 a pick he cut counts as nothing, so it comes off at its full expected value. <strong>Waivers</strong> is everything he started from men who were not on his week one roster. <strong>Left on bench</strong> is the most those same lineup slots could have scored, less what they did. Regular season only, and none of it decides an award.';
+  out.appendChild(sx);
 
   out.appendChild(secH('Head to Head'));
   const opp=M.filter(o=>o!==m&&H2H.has(m+'|'+o)).map(o=>{const h=H2H.get(m+'|'+o);return {o,...h}})
