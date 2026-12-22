@@ -472,6 +472,8 @@ figcaption{font-size:13px;color:var(--muted);line-height:1.4;margin-top:7px;padd
 .dpick .dmiss{color:var(--muted);opacity:.5;font-style:italic}
 /* one card per game, played or coming */
 .gw{display:grid;grid-template-columns:repeat(auto-fill,minmax(305px,1fr));gap:14px;margin-top:4px}
+.gw.two{grid-template-columns:repeat(auto-fill,minmax(420px,1fr))}
+.gw.two+.gw{margin-top:14px}
 .gw .card{padding:14px 16px 13px;cursor:pointer}
 .gw .card:hover{border-color:var(--accent)}
 .gw .hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
@@ -958,7 +960,7 @@ const ISSUE={
     note:'Neither of these men had won a playoff game before Sunday. Owen has now. The winner plays for the Garrison.<br><br>The same split runs through this one. <strong>Seven of Owen’s eight starters are his own draft picks</strong>; <strong>four of Graham’s came from other people’s</strong>, three of them James D’s, and his quarterback was Bill’s round-eight pick. Graham ranks <strong>thirteenth in the league at drafting and second at moves</strong>.<br><br>Graham is <strong>0–3</strong> in the postseason: three trips, three first-round exits, the last by <strong>0.88</strong> to James D. The second seed spared him a fourth, and he arrives as the form team in the bracket — <strong>eight straight wins</strong> to close the regular season, tied third-longest run on record, nothing lost since Week 6, and one week under 100 all year.<br><br>Owen ended a seven-year drought on Sunday, and the first of his two defeats was a semi-final exactly like this one: in 2020 he went <strong>11–2</strong>, took the first seed and the bye, and lost <strong>123.54–156.60</strong> to Nick. He knows what a week off can do.<br><br>If it comes down to a few points, the ledgers disagree sharply. <strong>Graham is 6–13 in games decided by under ten. Owen is 16–9</strong>, the best mark of the four. Graham leads the fixture <strong>5–2</strong> and they split this season — Owen <strong>144.32–140.46</strong> in Week 5, the best game either has played, and Graham <strong>100.62–90.34</strong> in Week 13, the game that took the East and this bye off Owen. The two seed, for what it is worth, is <strong>2–4</strong> in semi-finals.'},
 
    {a:'Alex',b:'Guzman',pa:109.83,pb:117.40,fav:'Guzman',pct:60,
-    note:'The two men the Wildcard just beat, drawn against each other for a fortnight \u2014 as every season since 2021 has run it. It is a consolation fixture, so nothing either of them scores reaches the board or the record book.<br><br>They have met in this round before. <strong>Guzman put Alex out of the 2023 Wildcard, 163.42\u2013137.14</strong>, which is the other year Alex carried a huge total into the first round and went home with it. Guzman leads the fixture <strong>4\u20132</strong> in games that count and beat him <strong>123.72\u2013108.96</strong> in Week 5.<br><br>Both finished <strong>8\u20136</strong>. Alex scored <strong>1691.76</strong> and Guzman <strong>1603.36</strong>, second and sixth in the league. <strong>They are also two of the five men who have won the Garrison</strong> \u2014 Alex in 2022, Guzman last year \u2014 and both went out on the opening weekend. Neither is playing for anything now.'},
+    note:'The two men the Wildcard just beat, drawn against each other for a fortnight, as every season since 2021 has run it. It is a consolation fixture: nothing either of them scores reaches the board or the record book.<br><br>They have met in this round before, in the one the league still calls <strong>the Curtis Samuel Game</strong> — Guzman put Alex out of the 2023 Wildcard <strong>163.42–137.14</strong>, Samuel going <strong>21.10</strong> at receiver. Guzman leads the fixture <strong>4–2</strong> and won again in Week 5. Both finished <strong>8–6</strong>, and <strong>both have won the Garrison</strong> — Alex in 2022, Guzman last year. Neither is playing for anything now.'},
 
    {a:'Michael',b:'Max',pa:118.05,pb:114.89,fav:'Michael',pct:55,
     note:'Losers bracket, winners side. Both won on Sunday, so both are playing to reach the <strong>7th-place</strong> game rather than drop to the 9th. Michael is the highest seed left down here at <strong>7–7</strong>, a tiebreak away from the bracket all year; Max went <strong>5–9</strong> and has won two in a row. The fixture is level at <strong>3–3</strong> and Michael took the last one, <strong>113.88–107.96</strong> in Week 3.'},
@@ -2167,8 +2169,12 @@ VIEWS.overview=()=>{
     const S=ISSUE.slate, st=standings(Y);
     out.appendChild(secH('Week '+S.wk+' · The Slate'));
     out.appendChild(E('p','lede','Every game to come, priced off current rosters — byes, injuries and all — blended with how each man has actually scored. The page is on the record, and the record is kept.'));
-    const grid=E('div','gw');
+    /* The semi-finals carry far more copy than the rest. In one grid they set
+       the row height and leave a crater beside them, so they get a row of
+       their own and the shorter cards pack together underneath. */
+    const gTop=E('div','gw two'), gRest=E('div','gw');
     S.games.forEach(m=>{
+      const grid=m.po?gTop:gRest;
       const c=E('div','card');
       if(m.po){c.classList.add('po'); c.appendChild(E('div','potag',m.po));}
       const rec=n=>{const r=st.find(x=>x.m===n); return r?r.w+'–'+r.l:''};
@@ -2192,7 +2198,8 @@ VIEWS.overview=()=>{
       c.onclick=()=>go('managers',{m:m.a});
       grid.appendChild(c);
     });
-    out.appendChild(grid);
+    if(gTop.children.length) out.appendChild(gTop);
+    if(gRest.children.length) out.appendChild(gRest);
   }
 
   const L=mvpLadder();
@@ -4336,9 +4343,14 @@ function bestLineup(entries){
   if(rest.length){picked.add(rest[0]);out.push(rest[0])}
   return out;
 }
+/* These three read a single week, whatever bracket it was played in. They
+   once filtered to the regular season, which left every playoff week with
+   nothing to work from: the week's cards printed 'Beat undefined of -1' and
+   0.00 left on the table. Weeks are never mixed, so regular-season weeks
+   behave exactly as before. */
 function weekBench(y,w){
   const out=new Map();
-  D.tw.forEach(t=>{ if(t[0]!==y||t[1]!==w||t[2]!==BR_REG)return;
+  D.tw.forEach(t=>{ if(t[0]!==y||t[1]!==w)return;
     const ent=t[7].map(e=>({slot:D.slots[e[0]],started:e[1]===1,
       name:D.players[e[2]],pos:D.pos[e[3]]||'',pts:e[4]}));
     const actual=ent.filter(e=>e.started).reduce((s,e)=>s+e.pts,0);
@@ -4352,13 +4364,13 @@ function weekBench(y,w){
   return out;
 }
 function weekAllPlay(y,w){
-  const sc=[]; D.tw.forEach(t=>{ if(t[0]===y&&t[1]===w&&t[2]===BR_REG)sc.push([D.mgrs[t[3]],t[6]]) });
+  const sc=[]; D.tw.forEach(t=>{ if(t[0]===y&&t[1]===w)sc.push([D.mgrs[t[3]],t[6]]) });
   const m=new Map();
   sc.forEach(([a,v])=>m.set(a,sc.filter(([b,bv])=>b!==a&&v>bv).length));
   return {beat:m,n:sc.length-1};
 }
 function topStarter(y,w,mgr){
-  const t=D.tw.find(x=>x[0]===y&&x[1]===w&&x[2]===BR_REG&&D.mgrs[x[3]]===mgr);
+  const t=D.tw.find(x=>x[0]===y&&x[1]===w&&D.mgrs[x[3]]===mgr);
   if(!t)return null;
   let b=null; t[7].forEach(e=>{ if(e[1]&&(!b||e[4]>b[0]))b=[e[4],D.players[e[2]]] });
   return b;
