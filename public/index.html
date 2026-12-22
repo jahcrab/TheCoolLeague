@@ -2034,7 +2034,11 @@ VIEWS.overview=()=>{
   const wk=G.filter(g=>g.y===Y&&g.w===W).sort((a,b)=>b.win[6]-a.win[6]);
   const isNew=g=>{const k=R(g.win[6])+'|'+R(g.los[6]);
     return !(sq.get(k)||[]).some(o=>o!==g&&(o.y<g.y||(o.y===g.y&&o.w<g.w)))};
-  const fresh=wk.filter(isNew).length;
+  /* The board ignores the losers bracket, so the square counters count only
+     the games that can reach it. wk itself stays whole: the results lists
+     below show every match of the week. */
+  const wkSq=wk.filter(g=>g.br!==BR_CON);
+  const fresh=wkSq.filter(isNew).length;
 
   const hero=E('div','hero');
   const eb=E('div','eyebrow');
@@ -2059,7 +2063,7 @@ VIEWS.overview=()=>{
   out.appendChild(hero);
 
   const strip=E('div','strip');
-  [[fresh,'New squares'],[wk.length-fresh,wk.length-fresh===1?'Repeat':'Repeats'],
+  [[fresh,'New squares'],[wkSq.length-fresh,wkSq.length-fresh===1?'Repeat':'Repeats'],
    [sq.size,'Squares claimed'],[elig().length,'Games counted'],
    [(100*never/sq.size).toFixed(1)+'%','Never repeated']].forEach(([v,k])=>{
     const d=E('div'); d.appendChild(E('div','v',String(v))); d.appendChild(E('div','k',k)); strip.appendChild(d);
