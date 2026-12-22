@@ -2046,6 +2046,12 @@ VIEWS.overview=()=>{
      below show every match of the week. */
   const wkSq=wk.filter(g=>g.br!==BR_CON);
   const fresh=wkSq.filter(isNew).length;
+  /* A losers-bracket game reaches no square, so it is neither new nor a
+     repeat. Badging it New put four of them on a week the strip counted
+     as two, which is the sort of thing people notice. */
+  const sqTag =g=>g.br===BR_CON?'<span class="tag r">Consolation</span>'
+                               :'<span class="tag '+(isNew(g)?'n">New':'r">Repeat')+'</span>';
+  const sqWord=g=>g.br===BR_CON?'Losers bracket':(isNew(g)?'New square':'Repeat square');
 
   const hero=E('div','hero');
   const eb=E('div','eyebrow');
@@ -2082,7 +2088,7 @@ VIEWS.overview=()=>{
   wk.forEach(g=>{
     const r=E('div','res'), t=E('div','t');
     t.innerHTML=M[g.win[3]]+' <em>def.</em> '+M[g.los[3]]+
-      '<span class="tag '+(isNew(g)?'n">New':'r">Repeat')+'</span>';
+      sqTag(g);
     const s=E('div','s',f2(g.win[6])+' – '+f2(g.los[6]));
     r.appendChild(t); r.appendChild(s);
     r.onclick=()=>go('games',{y:g.y,w:g.w,focus:M[g.win[3]]});
@@ -2138,7 +2144,7 @@ VIEWS.overview=()=>{
       c.appendChild(hd);
       const ln=E('div','ln');
       const tw=topStarter(Y,W,wmn), tl=topStarter(Y,W,lmn);
-      ln.innerHTML='<span>'+(isNew(g)?'New square':'Repeat square')+'</span>'+
+      ln.innerHTML='<span>'+sqWord(g)+'</span>'+
         '<span>Beat <b>'+ap.beat.get(wmn)+'</b> of '+ap.n+' · '+lmn+' <b>'+ap.beat.get(lmn)+'</b></span>'+
         (tw?'<span>'+tw[1]+' <b>'+f2(tw[0])+'</b></span>':'')+
         (tl?'<span>'+tl[1]+' <b>'+f2(tl[0])+'</b></span>':'')+
