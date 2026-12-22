@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """List archive players with no PMETA college entry.
 
-Run after every import. A debut needs a college added to PMETA, oldest
+Run after every import. A debut needs a college added to PMETA, newest
 school first; an ESPN rename needs an ALIAS instead, not a new player.
 D/ST units are expected to have no entry and are not reported.
 """
