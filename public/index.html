@@ -697,7 +697,10 @@ function poLab(y,m){
     return (con||PO_DONE[y])?dim('missed'):dim('in progress');
   }
   const last=gs[gs.length-1], won=D.mgrs[last.win[3]]===m, rn=roundName(y,last.w,BR_PO);
-  if(won) return last.w===PO_FINAL[y]?'<span class="ring">● Champion</span>':'Won '+rn;
+  /* Won their last playoff game with rounds still to come: they are through,
+     and how the season ends is not known yet. Only a win in the final is an
+     outcome. */
+  if(won) return last.w===PO_FINAL[y]?'<span class="ring">● Champion</span>':dim('in progress');
   return 'Lost '+(rn==='Championship'?'final':rn);
 }
 /* Max and Graham ran one team in 2020. It is stored under a name of its own, and
