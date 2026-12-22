@@ -580,11 +580,11 @@ function setCvd(on){
 }
 
 let D=null, G=[], BYK=new Map(), CHAMP={}, RUNUP={}, CAREER=new Map(), H2H=new Map(), SEASONS=[];
-const BR_REG=0, BR_PO=1, BR_CON=2, PO_FINAL={}, REG_LAST={};
+const BR_REG=0, BR_PO=1, BR_CON=2, PO_FINAL={}, PO_DONE={}, REG_LAST={};
 /* A season's regular season is finished once its playoffs exist, or — for
    the season in progress — once the last regular week is in the archive.
    2020 ran thirteen weeks, so the week count alone would drop it. */
-const regDone=y=>!!PO_FINAL[y]||(REG_LAST[y]||0)>=MVP_SEASON_WK;
+const regDone=y=>!!PO_DONE[y]||(REG_LAST[y]||0)>=MVP_SEASON_WK;
 const SEASON_SETTLED={2026:{
   Bill:'in', Graham:'in', Owen:'in', Alex:'in', 'James V':'in', Guzman:'in',
   Michael:'out', Ayush:'out', Brendan:'out', Nick:'out', Max:'out',
@@ -628,11 +628,18 @@ function prep(d){
   G.sort((x,y)=>x.y-y.y||x.w-y.w||x.a[3]-y.a[3]);
   SEASONS=[...new Set(d.tw.map(t=>t[0]))].sort();
   // champions
-  const fin=PO_FINAL; d.tw.forEach(t=>{if(t[2]===BR_PO)fin[t[0]]=Math.max(fin[t[0]]||0,t[1])});
   /* The last regular-season week each year holds. All-Pro, the Pro Bowl and
      the All-Rookie team are regular-season awards, so they are settled when
      the regular season is, not when the playoffs are. */
   d.tw.forEach(t=>{if(t[2]===BR_REG)REG_LAST[t[0]]=Math.max(REG_LAST[t[0]]||0,t[1])});
+  /* The bracket is three rounds, so the final is three weeks past the regular
+     season whether it has been played yet or not. Taking it to be the last
+     playoff week on file makes the round in progress look like the final: it
+     named the Wildcard round 'Championship' and handed its winners the title.
+     PO_DONE is the separate question of whether that final has been played. */
+  const fin=PO_FINAL;
+  for(const y in REG_LAST) fin[y]=REG_LAST[y]+3;
+  d.tw.forEach(t=>{ if(t[2]===BR_PO&&t[1]===fin[t[0]]) PO_DONE[t[0]]=true; });
   for(const y in fin) d.tw.forEach(t=>{ if(t[0]==y&&t[2]===BR_PO&&t[1]===fin[y]) (t[5]===1?CHAMP:RUNUP)[y]=M[t[3]]; });
   // careers (regular season) + playoff record
   // a shared team has no career of its own; its results go to the people who ran it
@@ -658,9 +665,9 @@ function prep(d){
      games to play, so 2026 is decided for him and counts in both halves.
      Refreshed each week from tools/clinch.py; 'in' also adds the appearance. */
   CAREER.forEach(c=>{
-    c.cseas=[...c.seasons].filter(y=>PO_FINAL[y]).length;
+    c.cseas=[...c.seasons].filter(y=>PO_DONE[y]).length;
     for(const y in SEASON_SETTLED){ const v=SEASON_SETTLED[y][c.m], yr=+y;
-      if(v && c.seasons.has(yr) && !PO_FINAL[yr]){ c.cseas++; if(v==='in') c.po.add(yr); } }
+      if(v && c.seasons.has(yr) && !PO_DONE[yr]){ c.cseas++; if(v==='in') c.po.add(yr); } }
   });
   // head to head (regular + playoffs)
   G.forEach(g=>{ if(g.br===BR_CON)return;
@@ -679,7 +686,7 @@ function poLab(y,m){
   const gs=G.filter(g=>g.y===y&&g.br===BR_PO&&(owns(D.mgrs[g.win[3]],m)||owns(D.mgrs[g.los[3]],m)))
             .sort((a,b)=>a.w-b.w);
   const dim=t=>'<span style="opacity:.6">'+t+'</span>';
-  if(!gs.length) return PO_FINAL[y]?dim('missed'):dim('in progress');
+  if(!gs.length) return PO_DONE[y]?dim('missed'):dim('in progress');
   const last=gs[gs.length-1], won=D.mgrs[last.win[3]]===m, rn=roundName(y,last.w,BR_PO);
   if(won) return last.w===PO_FINAL[y]?'<span class="ring">● Champion</span>':'Won '+rn;
   return 'Lost '+(rn==='Championship'?'final':rn);
@@ -3205,7 +3212,7 @@ VIEWS.games=()=>{
     chip('All weeks',w==='all','Every game of the season',()=>set({w:'all',focus:null}));
     weeks.forEach(k=>{
       const rn=roundName(y,k,Math.min(...G.filter(g=>g.y===y&&g.w===k).map(g=>g.br)));
-      const lab=rn==='Championship'?'Final':rn==='Semi Final'?'Semis':rn==='Wildcard'?'Wild Card':rn==='Consolation'?'Cons.':String(k);
+      const lab=rn==='Championship'?'Final':rn==='Semi Final'?'Semis':rn==='Wildcard'?'Wildcard':rn==='Consolation'?'Cons.':String(k);
       chip(lab,w===k,'Week '+k+(rn?' · '+rn:''),()=>set({w:k,focus:null}));
     });
     out.appendChild(bar);
@@ -3281,7 +3288,7 @@ VIEWS.games=()=>{
     row.setAttribute('aria-expanded','false');
     const wk=E('div','wk');
     if(lead){ const rn=roundName(g.y,g.w,g.br);
-      wk.appendChild(E('span',null,rn==='Championship'?'Final':rn==='Semi Final'?'Semis':rn==='Wildcard'?'Wild Card':rn==='Consolation'?'Cons.':'Week '+g.w));
+      wk.appendChild(E('span',null,rn==='Championship'?'Final':rn==='Semi Final'?'Semis':rn==='Wildcard'?'Wildcard':rn==='Consolation'?'Cons.':'Week '+g.w));
       wk.appendChild(E('span','rs'+(left===g.win?' won':''),left===g.win?'Won':'Lost')); }
     row.appendChild(wk);
     const side=(t,cls)=>{ const s=E('div','sd '+cls+(t===g.win?' w':''));
