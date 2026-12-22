@@ -688,7 +688,14 @@ function poLab(y,m){
   const gs=G.filter(g=>g.y===y&&g.br===BR_PO&&(owns(D.mgrs[g.win[3]],m)||owns(D.mgrs[g.los[3]],m)))
             .sort((a,b)=>a.w-b.w);
   const dim=t=>'<span style="opacity:.6">'+t+'</span>';
-  if(!gs.length) return PO_DONE[y]?dim('missed'):dim('in progress');
+  if(!gs.length){
+    /* No playoff game can mean two opposite things while a postseason is
+       running: a bye team that has not played one yet, or a team in the
+       losers bracket that never will. A consolation game settles it, and
+       without one the season is simply still going. */
+    const con=G.some(g=>g.y===y&&g.br===BR_CON&&(owns(D.mgrs[g.win[3]],m)||owns(D.mgrs[g.los[3]],m)));
+    return (con||PO_DONE[y])?dim('missed'):dim('in progress');
+  }
   const last=gs[gs.length-1], won=D.mgrs[last.win[3]]===m, rn=roundName(y,last.w,BR_PO);
   if(won) return last.w===PO_FINAL[y]?'<span class="ring">● Champion</span>':'Won '+rn;
   return 'Lost '+(rn==='Championship'?'final':rn);
