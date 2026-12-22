@@ -458,6 +458,8 @@ figcaption{font-size:13px;color:var(--muted);line-height:1.4;margin-top:7px;padd
 /* this link navigates, it does not expand, so it gets no disclosure caret */
 .issue .cap .ylink:after{content:none}
 .ap{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:4px}
+/* the awards row carries four cards, the All-Pro rows three */
+.ap.awards{grid-template-columns:repeat(auto-fit,minmax(235px,1fr))}
 .ap.two{grid-template-columns:repeat(2,1fr)}
 .ap.one{grid-template-columns:repeat(auto-fit,minmax(0,360px))}
 .dteams{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:14px;margin-top:4px}
@@ -2863,6 +2865,32 @@ const starterCount=(y,nm)=>{
     t[7].forEach(e=>{ if(e[1]&&sameName(D.players[e[2]],nm)) c.add(D.mgrs[t[3]]); })});
   return c.size;
 };
+/* Waiver Add of the Year: the most points a position player scored for
+   somebody after going undrafted that season. Kickers and defences are left
+   out, which is what "position player" means here and changes no winner on
+   record. Measured like the All-Pro teams: regular season, and only what a
+   man scored while somebody had him in a starting lineup. */
+const WADD_POS=new Set(['QB','RB','WR','TE']);
+let WADD=null;
+function waiverAdd(y){
+  if(!WADD){
+    const drafted={}, add=(yr,nm)=>{ (drafted[yr]=drafted[yr]||new Set()).add(nm) };
+    for(const k in (D.draft||{})) (D.draft[k]||[]).forEach(pk=>add(pk[3],D.players[+k]));
+    (D.draftx||[]).forEach(r=>add(r[0],r[4]));          /* drafted, then cut before week 1 */
+    const pts={};
+    D.tw.forEach(t=>{ if(t[2]!==BR_REG)return;
+      t[7].forEach(e=>{ if(!e[1]||!WADD_POS.has(D.pos[e[3]]||''))return;
+        const m=pts[t[0]]=pts[t[0]]||new Map(), nm=D.players[e[2]];
+        m.set(nm,(m.get(nm)||0)+e[4]); }) });
+    WADD={};
+    for(const yy in pts){
+      const dr=drafted[yy]||new Set(); let best=null;
+      pts[yy].forEach((v,nm)=>{ if(!dr.has(nm)&&(!best||v>best[1])) best=[nm,Math.round(v*100)/100] });
+      WADD[yy]=best;
+    }
+  }
+  return WADD[y]||null;
+}
 const startedMost=(y,nm)=>{
   const c=new Map();
   D.tw.forEach(t=>{ if(t[0]!==y||t[2]!==BR_REG)return;
@@ -3702,13 +3730,17 @@ function honorsBlock(){
   };
   const mvpNm=AWARDED[y], mvpRow=mvpNm?(mvpLadder(y).rows||[]).find(x=>sameName(x.name,mvpNm)):null;
   const agh=agholor(y), roy=ROY[y];
-  const aw=E('div','ap');
+  const aw=E('div','ap awards');
   aw.appendChild(acard('Season MVP',mvpNm,mvpRow&&mvpRow.mgr?'Started by '+mvpRow.mgr:''));
   aw.appendChild(acard('Agholor MVP',agh,agh?(heldBy(y,agh)?'Started in the final by '+heldBy(y,agh):'On the winning roster'):''));
   const royMgr=roy?startedMost(y,roy[0]):null;
   aw.appendChild(acard('Rookie of the Year',roy&&roy[0],
     roy?f2(roy[1])+' points as a rookie'+(royMgr?
       (starterCount(y,roy[0])>1?', mostly for ':', started by ')+royMgr:''):''));
+  const wa=waiverAdd(y), waMgr=wa?startedMost(y,wa[0]):null;
+  aw.appendChild(acard('Waiver Add of the Year', wa&&wa[0],
+    wa?f2(wa[1])+' points undrafted'+(waMgr?
+      (starterCount(y,wa[0])>1?', mostly for ':', started by ')+waMgr:''):''));
   out.appendChild(aw);
 
   out.appendChild(secH('All-Pro Teams'));
