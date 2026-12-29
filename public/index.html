@@ -9,19 +9,19 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:site_name" content="The Cool League">
-<meta property="og:title" content="Doomsday">
-<meta property="og:description" content="Owen puts the mask on and the defending champion is gone. James V ends Alex’s season four years after Alex ended his. Brendan posts 168.80 in a universe the record book does not read.">
+<meta property="og:title" content="A New Name Under The Tree">
+<meta property="og:description" content="Bill beat James V and Owen beat Graham, so the Garrison final is between two men who have never played in one. The trophy takes a name it has never carried — and the favourite is not allowed to keep the money.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://thecoolleague.us/?w15">
-<meta property="og:image" content="https://thecoolleague.us/og.png?v=869bb72791">
+<meta property="og:url" content="https://thecoolleague.us/?w16">
+<meta property="og:image" content="https://thecoolleague.us/og.png?v=fe2997e046">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Scorigami Report, Week 15 of 2026: Doomsday">
+<meta property="og:image:alt" content="The Scorigami Report, Week 16 of 2026: A New Name Under The Tree">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Doomsday">
-<meta name="twitter:description" content="Owen puts the mask on and the defending champion is gone. James V ends Alex’s season four years after Alex ended his. Brendan posts 168.80 in a universe the record book does not read.">
-<meta name="twitter:image" content="https://thecoolleague.us/og.png?v=869bb72791">
+<meta name="twitter:title" content="A New Name Under The Tree">
+<meta name="twitter:description" content="Bill beat James V and Owen beat Graham, so the Garrison final is between two men who have never played in one. The trophy takes a name it has never carried — and the favourite is not allowed to keep the money.">
+<meta name="twitter:image" content="https://thecoolleague.us/og.png?v=fe2997e046">
 <style>
 :root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 body{margin:0;font:14px system-ui,sans-serif}
@@ -35,7 +35,7 @@ img{max-width:100%}
 :root{
   --bg:#f1ece8; --panel:#fbf8f6; --panel2:#e9e1dc;
   --fg:#1d1715; --muted:#6f625c; --line:#dbcfc8; --line2:#c8b9b1;
-  --accent:#9c3218; --accent2:#c25d40; --gold:#8a6e30;
+  --accent:#9c3218; --accent2:#c25d40; --gold:#8a6e30; --bronze:#8a5a2e;
   --good:#2f6b4f; --bad:#8c3030;
   --heat1:#efd9d2; --heat2:#d79a85; --heat3:#b85c3c; --heat4:#8d2a12;
   --sg-claimed:#00b050; --sg-void:#0c0c0c; --sg-cell:#ffffff; --sg-line:#e2dcd7;
@@ -49,7 +49,7 @@ img{max-width:100%}
 :root[data-theme="dark"]{
   --bg:#15110f; --panel:#1f1a17; --panel2:#282120;
   --fg:#ece4df; --muted:#9e8f88; --line:#352c28; --line2:#4a3e39;
-  --accent:#e0603f; --accent2:#f08a6a; --gold:#c9a456;
+  --accent:#e0603f; --accent2:#f08a6a; --gold:#c9a456; --bronze:#c08552;
   --good:#5fa37d; --bad:#d46a60;
   --heat1:#3a241e; --heat2:#6d3522; --heat3:#a9492a; --heat4:#e0603f;
   --sg-void:#000000; --sg-cell:#120f0d; --sg-line:#2a2321;
@@ -451,6 +451,8 @@ figcaption{font-size:13px;color:var(--muted);line-height:1.4;margin-top:7px;padd
 .issue.live{cursor:pointer}
 .issue.live:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.09)}
 .issue img{display:block;width:100%;height:auto;max-width:100%;border-bottom:1px solid var(--line)}
+.issue.nocover{justify-content:center;min-height:128px}
+.issue.nocover .cap{padding:16px 13px 15px}
 .issue .cap{padding:10px 13px 12px;display:flex;flex-direction:column;flex:1}
 .issue .cap .wk{font-family:var(--f-disp);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
 .issue .cap .hl{font-family:var(--f-disp);font-size:15px;margin-top:3px;line-height:1.22;flex:1}
@@ -492,6 +494,11 @@ figcaption{font-size:13px;color:var(--muted);line-height:1.4;margin-top:7px;padd
    they carry the gold the rest of the site reserves for the Garrison. */
 .gw .card.po{border-color:var(--gold)}
 .gw .card.po .bar i{background:var(--gold)}
+/* Only the Garrison final is gold. The third-place game gets bronze, which
+   is what it is actually playing for. */
+.gw .card.po.bronze{border-color:var(--bronze)}
+.gw .card.po.bronze .bar i{background:var(--bronze)}
+.gw .card.po.bronze .potag{color:var(--bronze)}
 .gw .potag{font-family:var(--f-disp);font-size:10.5px;letter-spacing:.14em;
   text-transform:uppercase;color:var(--gold);margin:0 0 7px}
 .gw .pc{font-family:var(--f-mono,ui-monospace,monospace);font-size:12px;color:var(--muted);white-space:nowrap}
@@ -615,7 +622,9 @@ const NEWS=[
  {w:11,hl:'Seven new squares · Bill at 10–1 · Nick wins with eight men'},
  {w:12,hl:'Seven new squares · Bill at 11–1 · Four men go for forty'},
  {w:13,hl:'A third clean sweep · Bill at 12–1 · Graham takes the East'},
- {w:14,hl:'Gibbs takes the MVP · Bill at 12–2 · Ayush goes out by 0.16'}
+ {w:14,hl:'Gibbs takes the MVP · Bill at 12–2 · Ayush goes out by 0.16'},
+ {w:15,hl:'Owen ends the defending champion · James V ends Alex · Brendan posts 168.80'},
+ {w:16,hl:'Bill and Owen reach their first final · Graham goes out 0–4 · A new name on the Garrison'}
 ];
 
 /* ---------- data prep ---------- */
@@ -910,6 +919,104 @@ let CUR='overview', STATE={};
    to explain himself, he declines to comment. Quote him exactly as he
    typed it, spelling and all, and let the framing do the work. */
 const ISSUE={
+  yr:2026, wk:16, head:'A New Name Under The Tree',
+  deck:'Bill beat James V and Owen beat Graham, so the Garrison final is between two men who have never played in one. The trophy takes a name it has never carried — and the favourite is not allowed to keep the money.',
+  photo:{src:'news/w16-hero.webp', h:788, focus:'50% 50%',
+    alt:'Jordan Love and a Detroit Lions player either side of the Garrison trophy handle, with gift tags reading OWEN and BILL',
+    cap:'Jordan Love 15.20 for Owen, Jahmyr Gibbs 24.40 for Bill. Five names on the trophy and room for a sixth.'},
+
+  lead:[
+   'The stage is set, and it is a stage neither man has stood on. <strong>Bill beat James V 148.20–110.64</strong> and <strong>Owen beat Graham 98.60–93.34</strong>, and next Sunday two managers who have never reached a Garrison final play each other in one.',
+   'Six finals have been played here, and the trophy has gone to Brendan twice and to Michael, Alex, Jon and Guzman once each. <strong>Nine men have played in one; Bill and Owen will be the tenth and the eleventh.</strong> A sixth name goes on the Garrison next Sunday, whatever happens.',
+   'Bill and Owen have met seven times and Bill leads <strong>4–3</strong>. They have never met in a playoff game. The last one went to Bill <strong>128.64–125.72</strong> in Week 8, which is about as close as this fixture gets.',
+   'There is one meeting in there that will not leave Bill alone. In Week 8 of 2020, Owen beat him <strong>118.66–32.08</strong>. <strong>That 32.08 is the lowest score anybody has posted in a game this league counts</strong> — seven seasons and 713 games later it still stands — and the man who hung it on him is the one now standing between him and the trophy.'],
+
+  trade:{title:'The Naughty List', img:'news/w16-naughty.webp', h:1050,
+    alt:'A handwritten naughty list on aged paper naming Graham and James V, with a lump of coal',
+    cap:'Graham 93.34 and James V 110.64. They play each other for the bronze.',
+    body:[
+     'Two men lost on Sunday and both of them knew it early. They play each other next week for third.',
+     'James V had made his peace before kickoff. <strong>“I’m ok with losing here”</strong>, he told the room, and then: <strong>“Gotta get me my 3rd place.”</strong> He was right about the first part. <strong>Derrick Henry returned 0.40</strong> — a man who has been on four Garrison finalists, more than any player in the league’s history — and <strong>110.64</strong> was never going to be enough, though Josh Allen went <strong>26.14</strong> and Jacory Croskey-Merritt <strong>21.20</strong> off the flex.',
+     'Graham’s was the slower death. <strong>Brock Purdy returned 2.64 against a projection of 19.20</strong> — <strong>“WHY IS BROCK PURDY CHOOSING NOW TO SUCK”</strong> — and <strong>Tyler Warren scored 21.30 on the bench</strong> while T.J. Hockenson started and managed 9.40. One swap and <strong>93.34</strong> is a winning number.',
+     'So he spent Monday evening in front of a television wishing harm on a wide receiver. <strong>“Wishing all the worst for Amon Ra St Brown and Lions D/ST tonight 🤞”</strong>, he wrote, those being the two men still earning for Owen. Owen replied: <strong>“I hope u stub ur toe tonight”</strong>. St. Brown returned <strong>15.40</strong> and the Lions defence <strong>7.00</strong>, and Owen came through by <strong>5.26</strong>. <strong>“NOOO”</strong>, wrote Graham. <strong>“GGs.”</strong>',
+     'He took it better than that reads. <strong>“My team had its comeuppance this week after a 9 week stretch of playing well above average”</strong>, he wrote, which is an honest account of a man who won eight in a row and then met the week where nothing worked. What stung was the other thing: <strong>“More POed that I have to wait another year at least to win a real playoff game.”</strong> <strong>Graham is 0–4 in the postseason across four trips.</strong> Beating James V would not change that.'],},
+
+  night:{title:'Seven Christmases', img:'news/w16-bill.webp', h:788,
+    alt:'Seven Christmas stockings on a mantelpiece, each labelled with a season and a record from 1-12 to 12-2',
+    cap:'Seven seasons, 1–12 to 12–2. The seventh is the only one still open.',
+    body:[
+     'Bill’s first season here was <strong>1–12</strong>. It contains the <strong>32.08</strong>, and eleven other weeks that were not much better. Then 10–4, 7–7, 5–9, 7–7, 6–8 — six years in the middle of the table with one quarter-final win to show for all of it.',
+     'This year he went <strong>12–2</strong> on <strong>1798.54</strong>, the most wins and the most points any team has managed in a regular season, conceded the fewest in the league, and took the MVP and Manager of the Year with weeks to spare. On Sunday he won the first semi-final of his life: <strong>148.20–110.64</strong>, with Garrett Wilson 25.60, Jahmyr Gibbs 24.40, D’Andre Swift 22.00 and Braelon Allen 20.00 — four starters at twenty or better.',
+     'It was not even his best stuff. <strong>148.20 is the sixth-largest score a semi-final has seen</strong>, and George Kittle gave him 4.70. He did not need more than that.',
+     'History is less impressed than the table is. He is the 1 seed, and <strong>the 1 seed has won this twice in six</strong>. He led the league in scoring, and <strong>the leading scorer has won it once</strong> — Jon, in 2024. Thirteen of the seventeen men on his roster he drafted himself, which at least means there is nobody else to blame.',
+     'Seven Christmases in this league and the trophy has been somebody else’s every time. He is one Sunday away. What he is not one Sunday away from is the money.'],},
+
+  mvp:{title:'The Twenty Dollars', img:'news/w16-cameo.webp', h:1025,
+    alt:'A handwritten ledger page headed 2026 BUY-INS with thirteen names ticked at twenty dollars and one line left blank',
+    cap:'Thirteen paid. Whatever Bill wins on Sunday goes on a Cameo instead.',
+    body:[
+     'Graham is the league treasurer, and the league treasurer has not been paid. <strong>Bill’s $20 buy-in has never arrived.</strong>',
+     'The league has reached a verdict on it. A man who has not paid in is not entitled to take out, so <strong>Bill forfeits the lot</strong> — the <strong>$200</strong> for first, the <strong>$60</strong> for second, the <strong>$20</strong> for third. The best regular season anybody has had, a place in the Garrison final, and nothing at the end of it.',
+     'The money does not simply sit there. It has been earmarked for <strong>a Cameo from an NFL player explaining the situation to Bill</strong>, and the shortlist is <strong>Zack Moss, Brandon Aubrey and Jon Gruden</strong>. Two of the three have history here. <strong>Moss started for Bill himself in 2020</strong>, and later for James V in 2021, 2023 and 2024. <strong>Aubrey is Graham’s own kicker</strong> — 123.00 points for him this season, after a year on Bill’s roster in 2025.',
+     'The treasurer has already done the arithmetic in public. <strong>“So if Bill loses the championship game do I get him a 60 dollar cameo”</strong>, he asked. Michael, on what the unpaid twenty has cost: <strong>“He’d be $200 richer.”</strong>',
+     'Bill can still win the Garrison. He cannot win anything for it.'],},
+
+  watch:{title:'What Is Left Under The Tree', head:'Everybody plays for something', body:[
+   'Seven games next week and every one of them settles a placing. Nothing is decoration.',
+   '<strong>The Garrison</strong> goes to Bill or Owen. <strong>Third</strong> is Graham against James V. <strong>Fifth</strong> is the second leg between Alex and Guzman, and Alex took the first <strong>112.52–85.30</strong>.',
+   'Then <strong>seventh</strong> between Michael and Brendan, <strong>ninth</strong> between Max and Ayush, <strong>eleventh</strong> between Nick and Bobby, and a last game between Jon and James D in which the loser finishes bottom of the league.',
+   'Asked on Friday whether anybody actually cared about seventh place, Michael gave the only answer available to a man who finished with more points than the sixth seed and one win fewer. <strong>“Yes.”</strong>']},
+
+  fall:{title:'The Page Is On The Record', body:[
+   'A good week. The page went <strong>six from seven</strong>.',
+   'It had <strong>Bill at 56%</strong> over James V and he won by 37.56; <strong>Owen at 65%</strong> over Graham and he won by 5.26. Michael, Brendan, Nick and Bobby all came in as favourites. The one miss was <strong>Guzman at 60%</strong> over Alex, and Alex won it by 27.22.',
+   'The board moves twice. <strong>Both semi-finals landed on new squares</strong> — 148–111 and 99–93 — which takes it to <strong>636 squares on 713 games</strong>. The losers bracket never touches it.']},
+
+  slate:{wk:17, games:[
+   {a:'Bill',b:'Owen',pa:126.66,pb:124.73,fav:'Bill',pct:53,po:'The Garrison Final',
+    note:'The last one. Neither man has played in a Garrison final, and the trophy takes a name it has never carried either way.<br><br>Bill arrives on the best regular season anybody has had — <strong>12–2</strong>, <strong>1798.54</strong>, the fewest points conceded, the MVP and Manager of the Year. Owen arrives having won two playoff games in a fortnight after losing his first two across seven years. Both are <strong>2–2</strong> in the postseason, and neither has been past a semi-final until now.<br><br>Bill leads the fixture <strong>4–3</strong> and took the last one <strong>128.64–125.72</strong> in Week 8. They have never met with anything on it. The one meeting that matters is older: <strong>Owen beat him 118.66–32.08 in 2020</strong>, and that 32.08 is still the lowest score this league has ever counted.<br><br>Both are carrying a piece of the same wreckage. <strong>Jahmyr Gibbs is playing his third Garrison final in a row</strong> — Jon’s in 2024, Jon’s in 2025, Bill’s now — and <strong>Brock Bowers is doing the same thing on Owen’s side</strong>. The man who took the pair of them to two finals is <strong>3–11</strong> and plays on Sunday to avoid finishing last.<br><br>Seven of Bill’s nine starters have never been in a Garrison final; five of Owen’s. The seeding is the one thing with a record: <strong>the 1 seed has won two of six</strong>, and <strong>four of the six champions came through the Wildcard rather than the bye</strong> — Owen’s route, not Bill’s. The last 1-versus-3 final was 2024, and Jon beat Alex <strong>147.02–143.48</strong>.<br><br>Form says Bill, barely. History says these finals do not stay apart: <strong>three of the six have been settled by under four points</strong>, and 2021 went by <strong>0.56</strong>.'},
+
+   {a:'Graham',b:'James V',pa:122.11,pb:122.83,fav:'James V',pct:51,po:'Third Place',tone:'bronze',
+    note:'Bronze, and the closest game on the board — a point either way.<br><br><strong>“3rd place feels like playing the Pop Tart bowl”</strong>, Graham said, which has not stopped either of them wanting it. <strong>“Gotta get me my 3rd place”</strong>, James V told the room before he had finished losing to Bill.<br><br>It would be the best finish of his career by three places. He has been to a Garrison final — 2022, where he scored <strong>47.50</strong>, still the lowest anyone has managed in a playoff game — and a year ago he went <strong>2–12</strong>.<br><br>Graham comes from a Monday night he could only watch, a year after going out by <strong>0.88</strong>, with <strong>Tyler Warren’s 21.30</strong> sitting on his bench. He is <strong>0–4</strong> in the postseason and this game would not change it. James V leads the fixture <strong>4–3</strong> and won the last <strong>156.02–116.98</strong> in Week 2. <strong>They have met seven times and never once in the postseason.</strong>'},
+
+   {a:'Alex',b:'Guzman',pa:118.34,pb:113.57,fav:'Alex',pct:56,
+    note:'Fifth place, second leg. <strong>Alex took the first 112.52–85.30</strong> behind Caleb Douglas’ 26.00, so Guzman needs this one.<br><br>Two past champions playing out the string: Alex won it in 2022, Guzman last year, and both went out on the opening weekend. Guzman leads the fixture <strong>4–2</strong>, including the <strong>Curtis Samuel Game</strong> — the 2023 Wildcard, 163.42–137.14.'},
+
+   {a:'Michael',b:'Brendan',pa:118.42,pb:127.86,fav:'Brendan',pct:60,
+    note:'Seventh place, and the only man in the league on record as caring. Asked straight out whether anyone did, Michael answered <strong>“Yes.”</strong><br><br>He has reason to: <strong>7–7</strong> with more points than the team that took the last place in the bracket, then <strong>123.90</strong> on Sunday with Samaje Perine’s 31.60 off the flex — a man he added in season. Brendan won his the same way: <strong>Pat Bryant 27.10</strong>, also an in-season add, in front of a quarterback nobody drafted at all. <strong>Bryce Young has scored 167.38 for Brendan</strong>, more than any undrafted player in the league this year. Brendan also has the Rookie of the Year, the <strong>largest score in league history at 188.36</strong>, and has not played a game that counted since Week 14. Michael leads the fixture <strong>5–3</strong> and won <strong>128.82–103.14</strong> in Week 6.'},
+
+   {a:'Max',b:'Ayush',pa:118.71,pb:107.68,fav:'Max',pct:65,
+    note:'Ninth place, and a rematch of the cruellest game of the season. In Week 14, <strong>Max beat Ayush 117.36–117.20</strong> — by <strong>0.16</strong>, with Ayush playing a perfect lineup — and that was the result that kept Ayush out of the bracket at 7–7.<br><br>He has had a worse week since. Ayush started <strong>Saquon Barkley for 0.00</strong> on Sunday, left Tyler Allgeier’s 15.50 on the bench, and went out by 5.26. Max leads the fixture <strong>4–1</strong>.'},
+
+   {a:'Nick',b:'Bobby',pa:119.84,pb:107.17,fav:'Nick',pct:67,
+    note:'Eleventh place. They have met twice and split them, Bobby taking the last <strong>106.46–77.70</strong> in Week 2. Nick comes off <strong>126.38</strong> and George Pickens’ 31.30, the biggest score of the week outside the semi-finals; Bobby off 102.24 and a pair of twenties from Khalil Shakir and Tony Pollard.'},
+
+   {a:'Jon',b:'James D',pa:95.30,pb:109.93,fav:'James D',pct:70,
+    note:'The last game on the board, and the only one where the loser gets something nobody wants. <strong>This decides thirteenth, and whoever loses finishes bottom of the league.</strong><br><br>Jon closes on <strong>3–11</strong> and the fewest points in the league; James D on <strong>4–10</strong> and the second fewest. They scored <strong>66.08</strong> and <strong>65.62</strong> on Sunday, the two lowest of the week by some distance.<br><br>Neither arrived here by the usual route. <strong>Jon has been champion, runner-up and bottom of the league inside three years</strong> — 11–3, 11–3, 3–11 — and he finished bottom once before, in 2023. James D has never had a season remotely like this: 10–3, 7–7, 8–6, 9–5, 7–7, 8–6, and now <strong>4–10</strong>.<br><br>James D spent the weekend on a subject he has raised before: <strong>“Like why am I the only team with the most tragic kicking situaiton ever”</strong>. Jake Bates got him 4.00. James D leads the fixture <strong>5–4</strong> and won <strong>99.52–96.04</strong> in Week 13.'}]},
+
+  recaps:[
+   {w:'Bill', note:'<strong>148.20\u2013110.64.</strong> Bill reaches his first Garrison final. Garrett Wilson 25.60, Jahmyr Gibbs 24.40, D\u2019Andre Swift 22.00 and Braelon Allen 20.00 \u2014 four starters at twenty or better. James V got 26.14 from Josh Allen and 0.40 from Derrick Henry.'},
+   {w:'Owen', note:'<strong>98.60\u201393.34.</strong> Owen reaches his first Garrison final on a Monday night Graham could only watch. Brock Bowers 19.00, Blake Corum 15.50, Jordan Love 15.20, and 22.40 between Amon-Ra St. Brown and the Lions defence after dark.'},
+   {w:'Nick', note:'<strong>126.38\u201366.08.</strong> Losers bracket, and the biggest score of the week outside the semi-finals. George Pickens 31.30 and Dak Prescott 19.88. Jon got 21.48 from Joe Burrow and nothing else above 10.80.'},
+   {w:'Michael', note:'<strong>123.90\u2013102.34.</strong> Losers bracket. Samaje Perine went <strong>31.60</strong> off the flex and Ashton Jeanty 25.70. Michael plays Brendan for seventh.'},
+   {w:'Alex', note:'<strong>112.52\u201385.30.</strong> Fifth place, first leg. Caleb Douglas 26.00 and Sean Tucker 21.90 for Alex; Guzman had Jaxon Smith-Njigba on 27.20 and Caleb Williams on 7.40.'},
+   {w:'Bobby', note:'<strong>102.24\u201365.62.</strong> Losers bracket, against the lowest score of the week. Khalil Shakir 23.30 and Tony Pollard 20.50. James D plays Jon next week in the game that decides who finishes last.'},
+   {w:'Brendan', note:'<strong>96.58\u201391.32.</strong> Pat Bryant 27.10 and Tetairoa McMillan 21.70. Ayush started Saquon Barkley for 0.00 and left Tyler Allgeier\u2019s 15.50 on the bench, and went out by <strong>5.26</strong> \u2014 the same margin that beat Graham.'}],
+};
+
+
+
+
+
+
+
+
+
+/* Issues that have been off the front page keep their article here. Putting a
+   week in the archive is one move: lift the object out of ISSUE and drop it in
+   under its week number. The front page always carries the newest. */
+const ISSUE_PAST={
+ 15:{
   yr:2026, wk:15, head:'Doomsday',
   deck:'Owen puts the mask on and the defending champion is gone. James V ends Alex’s season four years after Alex ended his. Brendan posts 168.80 in a universe the record book does not read.',
   photo:{src:'news/w15-hero.webp', h:994, focus:'50% 38%',
@@ -993,20 +1100,7 @@ const ISSUE={
    {w:'Michael', note:'<strong>114.36\u201380.08.</strong> Losers bracket. Chuba Hubbard 26.00 and Ashton Jeanty 22.50 account for the man who had won their last three meetings \u2014 though consolation games stay out of the head-to-head, so the series remains 5\u20133 to Michael. Jon closes the year with the fewest points in the league and got 16.18 from Joe Burrow.'},
    {w:'Max', note:'<strong>97.24\u201381.36.</strong> Losers bracket, and the last game in the league to finish. Nick carried three Chiefs into Monday night needing <strong>31.05</strong> and got <strong>15.16</strong> of it, Patrick Mahomes managing 6.46. Ja\u2019Marr Chase 27.10 and Bo Nix 21.04 did the work for Max.'},
    {w:'Ayush', note:'<strong>88.00\u201382.10.</strong> Losers bracket, and the lowest-scoring game of the week at <strong>170.10</strong> between them. Malik Nabers\u2019 21.40 was the highest score on either side. Ayush leads the fixture 2\u20131, though this one does not count toward it.'}],
-};
-
-
-
-
-
-
-
-
-
-/* Issues that have been off the front page keep their article here. Putting a
-   week in the archive is one move: lift the object out of ISSUE and drop it in
-   under its week number. The front page always carries the newest. */
-const ISSUE_PAST={
+ },
  14:{
   yr:2026, wk:14, head:'No Passion!',
   deck:'Bill takes the MVP, Manager of the Year and every record worth having, and loses the last game of the season with both his running backs on nothing. The East takes five of six. Ayush plays a perfect lineup and goes out by 0.16.',
@@ -2001,10 +2095,14 @@ VIEWS.issue=()=>{
   hero.appendChild(E('p','deck',I.deck));
   const hb=E('div','hero-body'), txt=E('div');
   I.lead.forEach(t=>{const p=E('p');p.innerHTML=t;txt.appendChild(p)});
+  /* An issue can be written before its hero is drawn; the story stands on its
+     own until the picture arrives, the way the wide cards already do. */
   const fig=E('figure'), im=E('img');
-  im.src=I.photo.src; im.alt=I.photo.alt; im.width=1400; im.height=896;
-  fig.appendChild(im); fig.appendChild(E('figcaption',null,I.photo.cap));
-  if(I.photo2){
+  if(I.photo){
+    im.src=I.photo.src; im.alt=I.photo.alt; im.width=1400; im.height=896;
+    fig.appendChild(im); fig.appendChild(E('figcaption',null,I.photo.cap));
+  }
+  if(I.photo&&I.photo2){
     const f2x=E('figure','fig2'), i2=E('img');
     i2.src=I.photo2.src; i2.alt=I.photo2.alt; i2.loading='lazy';
     i2.width=1400; i2.height=800;
@@ -2080,9 +2178,11 @@ VIEWS.overview=()=>{
   const hb=E('div','hero-body'), txt=E('div');
   ISSUE.lead.forEach(t=>{const p=E('p');p.innerHTML=t;txt.appendChild(p)});
   const fig=E('figure'), im=E('img');
-  im.src=ISSUE.photo.src; im.alt=ISSUE.photo.alt; im.width=1400; im.height=896;
-  fig.appendChild(im); fig.appendChild(E('figcaption',null,ISSUE.photo.cap));
-  if(ISSUE.photo2){                      // a sidebar, set against the paragraph that describes it
+  if(ISSUE.photo){
+    im.src=ISSUE.photo.src; im.alt=ISSUE.photo.alt; im.width=1400; im.height=896;
+    fig.appendChild(im); fig.appendChild(E('figcaption',null,ISSUE.photo.cap));
+  }
+  if(ISSUE.photo&&ISSUE.photo2){                      // a sidebar, set against the paragraph that describes it
     const f2=E('figure','fig2'), i2=E('img');
     i2.src=ISSUE.photo2.src; i2.alt=ISSUE.photo2.alt; i2.loading='lazy';
     i2.width=1400; i2.height=800;
@@ -2188,7 +2288,7 @@ VIEWS.overview=()=>{
     S.games.forEach(m=>{
       const grid=m.po?gTop:gRest;
       const c=E('div','card');
-      if(m.po){c.classList.add('po'); c.appendChild(E('div','potag',m.po));}
+      if(m.po){c.classList.add('po'); if(m.tone)c.classList.add(m.tone); c.appendChild(E('div','potag',m.po));}
       const rec=n=>{const r=st.find(x=>x.m===n); return r?r.w+'–'+r.l:''};
       const h=pairRecord(m.a,m.b);
       const hd=E('div','hd'), mu=E('div','mu');
@@ -3021,7 +3121,7 @@ const LEAGUE_NICK={
   "Cam Ward":"Cam Weezy", "Emeka Egbuka":"Withered Egbuka"
 };
 /*PMETA*/
-const PMETA={"Jawhar Jordan":{"col":"Louisville, Syracuse"},
+const PMETA={"Jawhar Jordan":{"col":"Louisville, Syracuse"},"Xavier Restrepo":{"col":"Miami (FL)"},"Jordan Watkins":{"col":"Mississippi, Louisville"},
  "Eli Raridon":{"col":"Notre Dame"},"Sione Vaki":{"col":"Utah"},"Harrison Wallace III":{"col":"Mississippi, Penn State"},"Raheim Sanders":{"col":"South Carolina, Arkansas"},
  "Drew Stevens":{"col":"Iowa"},
  "Josh Cameron":{"col":"Baylor"},
@@ -4344,6 +4444,8 @@ VIEWS.newsletters=()=>{
     const d=E('div','issue');
     const im=E('img'); im.src='news/w'+n.w+'.webp'; im.alt='Scorigami Report, Week '+n.w+' of 2026';
     im.loading='lazy'; im.width=1400; im.height=1812;
+    /* a cover that has not been drawn yet must not leave a broken image */
+    im.onerror=()=>{ im.remove(); d.classList.add('nocover'); };
     const cap=E('div','cap');
     cap.appendChild(E('div','wk','Week '+n.w+' · 2026'));
     cap.appendChild(E('div','hl',n.hl));
@@ -4687,7 +4789,7 @@ function render(){
   try{ m.appendChild(VIEWS[CUR]()); }
   catch(err){ m.appendChild(E('p','empty','Something went wrong rendering this view: '+err.message)); console.error(err); }
 }
-fetch('archive.8e7634f831.json').then(r=>r.json()).then(d=>{
+fetch('archive.266146766c.json').then(r=>r.json()).then(d=>{
   prep(d);
   const last=SEASONS[SEASONS.length-1], lw=Math.max(...G.filter(g=>g.y===last).map(g=>g.w));
   $('#asof').textContent='Through Week '+lw+', '+last;

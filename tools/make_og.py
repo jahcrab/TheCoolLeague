@@ -98,8 +98,32 @@ def build(hero, FOCUS=0.5):
     for ch in kick:                       # letterspacing
         d.text((x, 62), ch, font=f, fill=ACCENT); x += d.textlength(ch, font=f) + 2.6
 
-    hf = DISP(93)
-    d.text((MARGIN - 4, 157), head.upper(), font=hf, fill=INK)
+    # the headline must stay inside the text panel: shrink a little, then wrap
+    HEADW = 700
+    def head_layout(text):
+        up = text.upper()
+        for size in range(93, 73, -1):
+            if d.textlength(up, font=DISP(size)) <= HEADW:
+                return [up], size, 157
+        words, best = up.split(), None
+        for i in range(1, len(words)):
+            a, b = ' '.join(words[:i]), ' '.join(words[i:])
+            for size in range(80, 44, -1):
+                f = DISP(size)
+                wa, wb = d.textlength(a, font=f), d.textlength(b, font=f)
+                if max(wa, wb) <= HEADW:
+                    # biggest type wins; on a tie take the evenest break
+                    key = (size, -abs(wa - wb))
+                    if best is None or key > best[0]:
+                        best = (key, [a, b], size)
+                    break
+        _, lines, size = best
+        return lines, size, 157 - int(size * 0.80)
+
+    hlines, hsize, hy = head_layout(head)
+    hf = DISP(hsize)
+    for i, ln in enumerate(hlines):
+        d.text((MARGIN - 4, hy + i * hsize * 0.80), ln, font=hf, fill=INK)
 
     sf = SERIF(25)
     for i, ln in enumerate(wrap(d, deck, sf, 625)[:7]):
