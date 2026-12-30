@@ -461,11 +461,11 @@ figcaption{font-size:13px;color:var(--muted);line-height:1.4;margin-top:7px;padd
 .issue .cap .ylink:after{content:none}
 .ap{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:4px}
 /* the awards row carries four cards, the All-Pro rows three */
-.ap.awards{grid-template-columns:repeat(auto-fit,minmax(235px,1fr))}
+.ap.awards{grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))}
 .ap.two{grid-template-columns:repeat(2,1fr)}
 .ap.one{grid-template-columns:repeat(auto-fit,minmax(0,360px))}
-.dteams{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:14px;margin-top:4px}
-.dteams.wide{grid-template-columns:repeat(auto-fill,minmax(282px,1fr))}
+.dteams{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,236px),1fr));gap:14px;margin-top:4px}
+.dteams.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,282px),1fr))}
 .dteams .card{padding:13px 15px 12px}
 .dteams .card h3{margin:0}
 .dteams .lede{margin:2px 0 8px;font-size:13px}
@@ -475,8 +475,8 @@ figcaption{font-size:13px;color:var(--muted);line-height:1.4;margin-top:7px;padd
 .dpick .dp{font-family:var(--f-mono,ui-monospace,monospace);font-size:11px;color:var(--muted);flex:none}
 .dpick .dmiss{color:var(--muted);opacity:.5;font-style:italic}
 /* one card per game, played or coming */
-.gw{display:grid;grid-template-columns:repeat(auto-fill,minmax(305px,1fr));gap:14px;margin-top:4px}
-.gw.two{grid-template-columns:repeat(auto-fill,minmax(420px,1fr))}
+.gw{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,305px),1fr));gap:14px;margin-top:4px}
+.gw.two{grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}
 .gw.two+.gw{margin-top:14px}
 .gw .card{padding:14px 16px 13px;cursor:pointer}
 .gw .card:hover{border-color:var(--accent)}
